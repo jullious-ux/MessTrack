@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MessTrack | School Mess Reviews</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f3f6fb;--ink:#172033;--muted:#68758b;--navy:#101827;--navy2:#17263c;--blue:#2864e8;--line:#e5eaf2;--white:#fff;--green:#16865b;--red:#c43c4b;--shadow:0 18px 55px rgba(19,34,58,.12)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{min-height:100vh;display:grid;grid-template-columns:260px 1fr}.sidebar{background:var(--navy);color:#fff;padding:28px 20px;display:flex;flex-direction:column;gap:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:#2b65e8;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:19px;letter-spacing:.2px}.brand small{color:#9eacc1}.side-label{color:#8493aa;text-transform:uppercase;letter-spacing:1.3px;font-size:10px;font-weight:800;margin:8px 10px}.navitem{padding:11px 12px;border-radius:11px;color:#c5d0df;display:flex;align-items:center;gap:11px}.navitem.active,.navitem:hover{background:#20314a;color:#fff}.side-bottom{margin-top:auto;color:#8fa0b8;font-size:12px}.main{min-width:0;padding:30px 34px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:28px}.eyebrow{color:var(--blue);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.4px}.topbar h1{font-size:27px;margin:4px 0 0;letter-spacing:-.7px}.userpill{background:#fff;border:1px solid var(--line);padding:8px 13px;border-radius:99px;display:flex;align-items:center;gap:9px;font-size:13px}.avatar{width:30px;height:30px;border-radius:50%;background:#e5edff;color:#2459c7;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:20px;box-shadow:0 4px 16px rgba(25,45,75,.035)}.statlabel{font-size:12px;color:var(--muted);font-weight:650}.stat{font-size:30px;font-weight:800;letter-spacing:-1px;margin-top:5px}.statnote{font-size:11px;color:#8a96a8;margin-top:4px}.section{margin-top:22px}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.sectionhead h2{font-size:17px;margin:0}.muted{color:var(--muted)}.btn{border:0;background:var(--blue);color:white;padding:11px 16px;border-radius:10px;font-weight:750}.btn:hover{filter:brightness(.96)}.btn.secondary{background:#eef3ff;color:#2458c5}.btn.ghost{background:transparent;color:#526078;border:1px solid var(--line)}.btn.danger{background:#fff0f1;color:var(--red)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526078}.field input,.field select,.field textarea{width:100%;padding:11px 12px;border:1px solid #dce3ee;border-radius:10px;background:#fff;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#7ca0f5;box-shadow:0 0 0 3px #eaf0ff}.field textarea{min-height:90px;resize:vertical}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#fff}table{border-collapse:collapse;width:100%;min-width:600px}th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}th{color:#718096;background:#f8faff;font-size:11px;text-transform:uppercase;letter-spacing:.7px}tr:last-child td{border-bottom:0}.tag{display:inline-flex;padding:4px 8px;border-radius:99px;background:#edf3ff;color:#2459c7;font-size:11px;font-weight:800}.notice{padding:12px 14px;border-radius:11px;background:#fff8e8;color:#815d16;border:1px solid #f2e4bd;font-size:13px;margin-bottom:16px}.message{padding:11px 13px;border-radius:10px;font-size:13px;margin:12px 0}.message.error{background:#fff0f1;color:#a92f3e}.message.success{background:#eaf8f1;color:#126a47}.loginpage{min-height:100vh;display:grid;grid-template-columns:1.05fr .95fr;background:var(--navy)}.loginintro{padding:7vw;display:flex;flex-direction:column;justify-content:center;color:#fff;background:radial-gradient(circle at 15% 20%,#25416a 0,transparent 35%),linear-gradient(145deg,#101827,#142944)}.loginintro h1{font-size:clamp(38px,5vw,62px);line-height:1.04;letter-spacing:-2px;margin:28px 0 16px}.loginintro p{color:#b8c6d9;max-width:480px;font-size:16px}.feature{display:flex;gap:10px;align-items:center;color:#dce7f5;margin-top:13px;font-size:13px}.feature span{width:22px;height:22px;border-radius:50%;background:#244b83;display:grid;place-items:center}.loginright{display:grid;place-items:center;padding:28px;background:#f3f6fb}.loginbox{width:min(100%,420px);background:#fff;border:1px solid var(--line);border-radius:22px;padding:32px;box-shadow:var(--shadow)}.loginbox h2{font-size:25px;margin:0 0 5px}.loginbox .muted{font-size:13px;margin-bottom:24px}.loginbox .field{margin:15px 0}.loginbox .btn{width:100%;margin-top:8px}.foot{text-align:center;color:#9aa5b5;font-size:11px;margin-top:24px}.mobilebrand{display:none}.empty{padding:30px;text-align:center;color:#8490a2;font-size:13px}.loading{opacity:.65;pointer-events:none}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:15px 18px;flex-direction:row;align-items:center;gap:14px}.sidebar .side-label,.sidebar nav,.side-bottom{display:none}.brand{flex:1}.main{padding:22px 17px}.grid{grid-template-columns:1fr 1fr}.loginpage{grid-template-columns:1fr}.loginintro{display:none}.loginright{min-height:100vh}.mobilebrand{display:flex;justify-content:center;margin-bottom:22px}.topbar h1{font-size:23px}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.main{padding:18px 13px}.loginbox{padding:25px 21px}.topbar{align-items:flex-start}.userpill{font-size:11px}}
+</style>
+</head>
+<body>
+<div id="loginView" class="loginpage">
+  <section class="loginintro">
+    <div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
+    <h1>Better meals<br>start with<br><span style="color:#79a5ff">honest feedback.</span></h1>
+    <p>A simple, secure way for House Captains and school management to collect, review and understand daily mess feedback.</p>
+    <div class="feature"><span>✓</span> Six houses, one connected system</div>
+    <div class="feature"><span>✓</span> Daily breakfast, lunch and dinner reviews</div>
+    <div class="feature"><span>✓</span> Role-based access for school personnel</div>
+  </section>
+  <section class="loginright">
+    <div style="width:min(100%,420px)">
+      <div class="mobilebrand brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
+      <div class="loginbox">
+        <div class="eyebrow">Welcome back</div><h2>Sign in to MessTrack</h2>
+        <div class="muted">Use the User ID and password assigned to you.</div>
+        <div id="loginMessage"></div>
+        <form id="loginForm">
+          <div class="field"><label for="userCode">USER ID</label><input id="userCode" autocomplete="username" placeholder="e.g. HC001" required></div>
+          <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+          <button class="btn" id="loginButton" type="submit">Sign in securely →</button>
+        </form>
+        <div class="foot">Authorized school personnel only · Created by Jullious</div>
+      </div>
+    </div>
+  </section>
+</div>
+<div id="appView" class="shell hidden">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>Management portal</small></div></div>
+    <div><div class="side-label">Workspace</div><nav><div class="navitem active">▦ &nbsp; Overview</div><div class="navitem">◷ &nbsp; Daily reviews</div></nav></div>
+    <div class="side-bottom">Public School Hyderabad<br>Secure review workspace</div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow" id="roleLabel">MESS TRACK</div><h1 id="welcomeTitle">Dashboard</h1></div><div class="userpill"><div class="avatar" id="avatar">U</div><span id="userLabel">User</span><button class="btn ghost" id="logoutButton" style="padding:7px 10px">Log out</button></div></header>
+    <div id="appMessage"></div>
+    <section id="captainPanel" class="hidden">
+      <div class="grid">
+        <div class="card"><div class="statlabel">Your assigned house</div><div class="stat" id="captainHouse">—</div><div class="statnote">House Captain access</div></div>
+        <div class="card"><div class="statlabel">Your user ID</div><div class="stat" id="captainCode">—</div><div class="statnote">Authenticated account</div></div>
+        <div class="card"><div class="statlabel">Review frequency</div><div class="stat">Daily</div><div class="statnote">Breakfast · Lunch · Dinner</div></div>
+      </div>
+      <div class="section card">
+        <div class="sectionhead"><div><h2>Submit a daily mess review</h2><div class="muted" style="font-size:12px">Your review will be associated with your assigned house.</div></div></div>
+        <form id="reviewForm" class="formgrid">
+          <div class="field"><label for="mealDate">MEAL DATE</label><input type="date" id="mealDate" required></div>
+          <div class="field"><label for="mealType">MEAL</label><select id="mealType" required><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></div>
+          <div class="field"><label for="rating">RATING (1–5)</label><select id="rating" required><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Needs improvement</option><option value="1">1 — Poor</option></select></div>
+          <div class="field full"><label for="feedback">FEEDBACK (OPTIONAL)</label><textarea id="feedback" maxlength="2000" placeholder="Share comments about the meal quality, taste, quantity or hygiene..."></textarea></div>
+          <div class="field full"><button class="btn" id="submitReview" type="submit">Submit review</button></div>
+        </form>
+      </div>
+      <div class="section card"><div class="sectionhead"><h2>Your house's recent reviews</h2><button class="btn secondary" id="refreshCaptain">Refresh</button></div><div id="captainReviews" class="tablewrap"></div></div>
+    </section>
+    <section id="managementPanel" class="hidden">
+      <div class="grid">
+        <div class="card"><div class="statlabel">Registered houses</div><div class="stat">6</div><div class="statnote">All school houses</div></div>
+        <div class="card"><div class="statlabel">Your access</div><div class="stat" id="managementRole" style="font-size:22px">Management</div><div class="statnote">All-house review visibility</div></div>
+        <div class="card"><div class="statlabel">Review records</div><div class="stat" id="reviewCount">—</div><div class="statnote">Records visible under your access</div></div>
+      </div>
+      <div class="section card"><div class="sectionhead"><div><h2>All house reviews</h2><div class="muted" style="font-size:12px">Data is restricted by your Supabase access policies.</div></div><button class="btn secondary" id="refreshManagement">Refresh</button></div><div id="managementReviews" class="tablewrap"></div></div>
+    </section>
+  </main>
+</div>
+<script>
+(() => {
+  // Supabase browser configuration: publishable/anon key only. Never put a service-role key here.
+  const SUPABASE_URL = "https://uoftyqpfeqgdifhfsprn.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EhY3fBCfEvdw97xrAR3eug_l5Eyf7PB";
+  const LOGIN_FUNCTION = `${SUPABASE_URL}/functions/v1/user-login`;
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let profile = null;
+
+  const $ = id => document.getElementById(id);
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const showMessage = (target, message, type="error") => { $(target).innerHTML = `<div class="message ${type}">${escapeHtml(message)}</div>`; };
+  const clearMessage = target => { $(target).innerHTML = ""; };
+  const nice = s => String(s || "").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  const houseNames = {H1:"Rumi House",H2:"Tipu House",H3:"Ghazali House",H4:"Sina House",H5:"Latif House",H6:"Ayesha House"};
+
+  async function signInWithUserCode(user_code, password) {
+    const response = await fetch(LOGIN_FUNCTION, {
+      method:"POST",
+      headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`},
+      body:JSON.stringify({user_code:user_code.trim().toUpperCase(), password})
+    });
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || data.message || `Login service returned ${response.status}.`);
+    if (!data.access_token || !data.refresh_token || !data.profile) throw new Error("Login service response is incomplete. Please check the user-login Edge Function configuration.");
+    const {error} = await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+    if (error) throw error;
+    return data.profile;
+  }
+
+  function showLogin() {
+    $("loginView").classList.remove("hidden");
+    $("appView").classList.add("hidden");
+    profile = null;
+  }
+  function showApp(p) {
+    profile = p;
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
+    const display = p.display_name || p.user_code || "User";
+    $("userLabel").textContent = display;
+    $("avatar").textContent = display.slice(0,1).toUpperCase();
+    $("welcomeTitle").textContent = `Welcome, ${display}`;
+    $("roleLabel").textContent = nice(p.role);
+    if (p.role === "house_captain") {
+      $("captainPanel").classList.remove("hidden");
+      $("managementPanel").classList.add("hidden");
+      $("captainHouse").textContent = houseNames[p.house_code] || p.house_code || "Unassigned";
+      $("captainCode").textContent = p.user_code || "—";
+      $("mealDate").value = new Date().toISOString().slice(0,10);
+      loadCaptainReviews();
+    } else if (p.role === "mess_manager" || p.role === "super_admin") {
+      $("managementPanel").classList.remove("hidden");
+      $("captainPanel").classList.add("hidden");
+      $("managementRole").textContent = nice(p.role);
+      loadManagementReviews();
+    } else {
+      showMessage("appMessage","Your account has an unrecognized role. Please contact the Super Admin.");
+    }
+  }
+  async function loadCaptainReviews() {
+    $("captainReviews").innerHTML = '<div class="empty">Loading reviews…</div>';
+    const {data,error} = await sb.from("daily_reviews").select("meal_date,meal_type,rating,feedback,created_at").eq("house_code",profile.house_code).order("meal_date",{ascending:false}).limit(30);
+    if (error) { $("captainReviews").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; return; }
+    renderReviews("captainReviews",data || []);
+  }
+  async function loadManagementReviews() {
+    $("managementReviews").innerHTML = '<div class="empty">Loading reviews…</div>';
+    const {data,error} = await sb.from("daily_reviews").select("house_code,meal_date,meal_type,rating,feedback,created_at").order("meal_date",{ascending:false}).limit(200);
+    if (error) { $("managementReviews").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; $("reviewCount").textContent="—"; return; }
+    $("reviewCount").textContent = String((data || []).length);
+    renderReviews("managementReviews",data || []);
+  }
+  function renderReviews(target, rows) {
+    if (!rows.length) { $(target).innerHTML = '<div class="empty">No reviews submitted yet.</div>'; return; }
+    const isManager = target === "managementReviews";
+    $(target).innerHTML = `<table><thead><tr>${isManager?'<th>House</th>':''}<th>Date</th><th>Meal</th><th>Rating</th><th>Feedback</th></tr></thead><tbody>${rows.map(r=>`<tr>${isManager?`<td>${escapeHtml(houseNames[r.house_code] || r.house_code)}</td>`:""}<td>${escapeHtml(r.meal_date)}</td><td>${escapeHtml(nice(r.meal_type))}</td><td><span class="tag">${escapeHtml(r.rating)} / 5</span></td><td>${escapeHtml(r.feedback || "—")}</td></tr>`).join("")}</tbody></table>`;
+  }
+
+  $("loginForm").addEventListener("submit", async e => {
+    e.preventDefault(); clearMessage("loginMessage");
+    const btn = $("loginButton"); btn.disabled=true; btn.textContent="Signing in…";
+    try {
+      const p = await signInWithUserCode($("userCode").value,$("password").value);
+      showApp(p);
+    } catch(err) {
+      const msg = String(err.message || err);
+      if (msg.includes("Failed to fetch") || msg.includes("404")) {
+        showMessage("loginMessage","The user-login Edge Function is not deployed yet. Deploy that function in Supabase before testing sign-in.");
+      } else showMessage("loginMessage",msg);
+    } finally { btn.disabled=false; btn.textContent="Sign in securely →"; }
+  });
+  $("reviewForm").addEventListener("submit", async e => {
+    e.preventDefault(); clearMessage("appMessage");
+    const btn=$("submitReview"); btn.disabled=true; btn.textContent="Submitting…";
+    const {data:authData,error:authError}=await sb.auth.getUser();
+    if(authError || !authData.user){showMessage("appMessage","Your session has expired. Please sign in again.");btn.disabled=false;btn.textContent="Submit review";return;}
+    const payload={house_code:profile.house_code,meal_date:$("mealDate").value,meal_type:$("mealType").value,rating:Number($("rating").value),feedback:$("feedback").value.trim() || null,submitted_by:authData.user.id};
+    const {error}=await sb.from("daily_reviews").insert(payload);
+    if(error) showMessage("appMessage",`Review not submitted: ${error.message}`);
+    else {showMessage("appMessage","Your daily review was submitted successfully.","success");$("feedback").value="";loadCaptainReviews();}
+    btn.disabled=false;btn.textContent="Submit review";
+  });
+  $("refreshCaptain").addEventListener("click",loadCaptainReviews);
+  $("refreshManagement").addEventListener("click",loadManagementReviews);
+  $("logoutButton").addEventListener("click",async()=>{await sb.auth.signOut();showLogin();});
+})();
+</script>
+</body>
+</html>
