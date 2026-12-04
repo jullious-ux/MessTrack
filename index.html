@@ -74,6 +74,27 @@
         <div class="card"><div class="statlabel">Review records</div><div class="stat" id="reviewCount">—</div><div class="statnote">Records visible under your access</div></div>
       </div>
       <div class="section card"><div class="sectionhead"><div><h2>All house reviews</h2><div class="muted" style="font-size:12px">Data is restricted by your Supabase access policies.</div></div><button class="btn secondary" id="refreshManagement">Refresh</button></div><div id="managementReviews" class="tablewrap"></div></div>
+
+      <section id="captainAdminSection" class="section card hidden">
+        <div class="sectionhead">
+          <div><h2>Manage House Captains</h2><div class="muted" style="font-size:12px">Super Admin only. Replacing a captain preserves historical reviews.</div></div>
+          <button class="btn secondary" id="refreshCaptains" type="button">Refresh list</button>
+        </div>
+        <div id="captainAdminMessage"></div>
+        <div id="captainList" class="tablewrap"><div class="empty">Loading House Captains…</div></div>
+        <div class="section">
+          <h2 style="font-size:16px;margin:0 0 12px">Replace a House Captain</h2>
+          <div class="notice">Choose the house, then enter the new captain's details. The previous captain's login will be disabled after the new account is created successfully.</div>
+          <form id="replaceCaptainForm" class="formgrid">
+            <div class="field"><label for="newCaptainHouse">HOUSE</label><select id="newCaptainHouse" required><option value="">Select house</option><option value="H1">Rumi House</option><option value="H2">Tipu House</option><option value="H3">Ghazali House</option><option value="H4">Sina House</option><option value="H5">Latif House</option><option value="H6">Ayesha House</option></select></div>
+            <div class="field"><label for="newCaptainName">NEW CAPTAIN NAME</label><input id="newCaptainName" maxlength="100" required></div>
+            <div class="field"><label for="newCaptainCode">NEW USER ID</label><input id="newCaptainCode" maxlength="40" placeholder="e.g. HC007" required></div>
+            <div class="field"><label for="newCaptainEmail">EMAIL ADDRESS</label><input id="newCaptainEmail" type="email" maxlength="254" required></div>
+            <div class="field full"><label for="newCaptainPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newCaptainPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="field full"><button class="btn" id="replaceCaptainButton" type="submit">Replace House Captain</button></div>
+          </form>
+        </div>
+      </section>
     </section>
   </main>
 </div>
@@ -83,6 +104,7 @@
   const SUPABASE_URL = "https://uoftyqpfeqgdifhfsprn.supabase.co";
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EhY3fBCfEvdw97xrAR3eug_l5Eyf7PB";
   const LOGIN_FUNCTION = `${SUPABASE_URL}/functions/v1/user-login`;
+  const CAPTAIN_ADMIN_FUNCTION = `${SUPABASE_URL}/functions/v1/manage-house-captain`;
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let profile = null;
 
@@ -107,9 +129,45 @@
     return data.profile;
   }
 
+  async function callCaptainAdmin(payload) {
+    const {data:{session},error:sessionError} = await sb.auth.getSession();
+    if (sessionError || !session?.access_token) throw new Error("Your session has expired. Please sign in again.");
+    const response = await fetch(CAPTAIN_ADMIN_FUNCTION, {
+      method:"POST",
+      headers:{
+        "Content-Type":"application/json",
+        "apikey":SUPABASE_PUBLISHABLE_KEY,
+        "Authorization":`Bearer ${session.access_token}`
+      },
+      body:JSON.stringify(payload)
+    });
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || `House Captain service returned ${response.status}.`);
+    return data;
+  }
+
+  async function loadHouseCaptains() {
+    if (profile?.role !== "super_admin") return;
+    $("captainList").innerHTML = '<div class="empty">Loading House Captains…</div>';
+    clearMessage("captainAdminMessage");
+    try {
+      const data = await callCaptainAdmin({action:"list"});
+      const rows = data.captains || [];
+      if (!rows.length) {
+        $("captainList").innerHTML = '<div class="empty">No active House Captain profiles found.</div>';
+        return;
+      }
+      $("captainList").innerHTML = `<table><thead><tr><th>House</th><th>House Captain</th><th>User ID</th><th>Status</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${escapeHtml(houseNames[c.house_code] || c.house_code)}</td><td>${escapeHtml(c.display_name || "—")}</td><td>${escapeHtml(c.user_code || "—")}</td><td><span class="tag statusdone">Active</span></td></tr>`).join("")}</tbody></table>`;
+    } catch (error) {
+      $("captainList").innerHTML = '<div class="empty">Could not load House Captains.</div>';
+      showMessage("captainAdminMessage", error.message || "Could not load House Captains.");
+    }
+  }
+
   function showLogin() {
     $("loginView").classList.remove("hidden");
     $("appView").classList.add("hidden");
+    $("captainAdminSection").classList.add("hidden");
     profile = null;
   }
   function showApp(p) {
@@ -132,8 +190,17 @@
       $("managementPanel").classList.remove("hidden");
       $("captainPanel").classList.add("hidden");
       $("managementRole").textContent = nice(p.role);
+      if (p.role === "super_admin") {
+        $("captainAdminSection").classList.remove("hidden");
+        loadHouseCaptains();
+      } else {
+        $("captainAdminSection").classList.add("hidden");
+      }
       loadManagementReviews();
     } else {
+      $("captainPanel").classList.add("hidden");
+      $("managementPanel").classList.add("hidden");
+      $("captainAdminSection").classList.add("hidden");
       showMessage("appMessage","Your account has an unrecognized role. Please contact the Super Admin.");
     }
   }
@@ -203,6 +270,36 @@
     else {showMessage("appMessage","Your daily review was submitted successfully.","success");$("feedback").value="";loadCaptainReviews();}
     btn.disabled=false;btn.textContent="Submit review";
   });
+  $("replaceCaptainForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    clearMessage("captainAdminMessage");
+    if (profile?.role !== "super_admin") {
+      showMessage("captainAdminMessage","Only the Super Admin can replace House Captains.");
+      return;
+    }
+    const payload = {
+      action:"replace",
+      house_code:$("newCaptainHouse").value,
+      display_name:$("newCaptainName").value.trim(),
+      user_code:$("newCaptainCode").value.trim().toUpperCase(),
+      email:$("newCaptainEmail").value.trim(),
+      password:$("newCaptainPassword").value
+    };
+    if (!confirm(`Replace the current House Captain for ${houseNames[payload.house_code] || payload.house_code}? The previous login will be disabled; historical reviews will remain.`)) return;
+    const btn=$("replaceCaptainButton");
+    btn.disabled=true; btn.textContent="Replacing…";
+    try {
+      const result=await callCaptainAdmin(payload);
+      showMessage("captainAdminMessage",result.message || "House Captain replaced successfully.","success");
+      $("replaceCaptainForm").reset();
+      await loadHouseCaptains();
+    } catch(error) {
+      showMessage("captainAdminMessage",error.message || "Could not replace the House Captain.");
+    } finally {
+      btn.disabled=false; btn.textContent="Replace House Captain";
+    }
+  });
+  $("refreshCaptains").addEventListener("click",loadHouseCaptains);
   $("refreshCaptain").addEventListener("click",loadCaptainReviews);
   $("refreshManagement").addEventListener("click",loadManagementReviews);
   $("logoutButton").addEventListener("click",async()=>{await sb.auth.signOut();showLogin();});
