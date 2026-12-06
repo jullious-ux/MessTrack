@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101827">
+<meta name="google-site-verification" content="Y9_vwVJzJup45a0wfPlNVzfPepFUTFAtnP3Dyq3__Ls" />
+<title>MessTrack | School Mess Reviews</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#f5f1e8;--ink:#182235;--muted:#687386;--navy:#101827;--blue:#d5a84b;--line:#e5dfd2;--green:#16865b;--red:#c43c4b;--gold-dark:#9a7227;--panel:#1d2d44}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:var(--navy);color:white;padding:25px 19px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:#d5a84b;color:#101827;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:19px}.brand small{color:#d7c28f}.side-bottom{margin-top:auto;color:#8fa0b8;font-size:12px}.main{min-width:0;padding:28px 32px}.topbar,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{margin-bottom:25px}.eyebrow{color:var(--gold-dark);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px}.topbar h1{font-size:26px;margin:4px 0}.userpill{background:#fffdf8;border:1px solid var(--line);padding:7px 11px;border-radius:99px;display:flex;align-items:center;gap:9px;font-size:13px}.avatar{width:29px;height:29px;border-radius:50%;background:#f5e9c9;color:#76591f;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin-top:18px}.statlabel{font-size:12px;color:var(--muted);font-weight:650}.stat{font-size:29px;font-weight:800;margin-top:4px}.statnote,.muted{color:var(--muted);font-size:12px}.section{margin-top:20px}.sectionhead{margin-bottom:13px}.sectionhead h2{font-size:17px;margin:0}.btn{border:0;background:#d5a84b;color:#101827;padding:10px 15px;border-radius:10px;font-weight:750}.btn.secondary{background:#f5e9c9;color:#6e5018}.btn.ghost{background:#fffdf8;color:#526078;border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526078}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #dce3ee;border-radius:9px;background:white;color:var(--ink)}.field textarea{min-height:85px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{border-collapse:collapse;width:100%;min-width:580px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:#718096;background:#faf7ef;font-size:10px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#f5e9c9;color:#76591f;font-size:11px;font-weight:800}.good{background:#eaf8f1;color:#16865b}.warn{background:#fff5dc;color:#9a6712}.notice{padding:11px 13px;border-radius:10px;background:#fbf2dc;color:#76591f;border:1px solid #ead7a8;font-size:12px;margin-bottom:13px}.message{padding:10px 12px;border-radius:9px;font-size:13px;margin:10px 0}.error{background:#fff0f1;color:#a92f3e}.success{background:#eaf8f1;color:#126a47}.empty{padding:25px;text-align:center;color:#8490a2;font-size:13px}.loginpage{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--navy)}.loginintro{padding:7vw;display:flex;flex-direction:column;justify-content:center;color:white;background:linear-gradient(145deg,#101827,#1d2d44)}.loginintro h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:28px 0 14px}.loginintro p{color:#bdcadd;max-width:450px}.loginright{display:grid;place-items:center;padding:25px;background:#f5f1e8}.loginbox{width:min(100%,420px);background:white;border:1px solid var(--line);border-radius:20px;padding:30px}.loginbox h2{margin:5px 0}.loginbox .field{margin:14px 0}.loginbox .btn{width:100%}.foot{text-align:center;color:#9aa5b5;font-size:11px;margin-top:20px}.actionbtn{border:0;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:800;background:#f5e9c9;color:#76591f}.editbox{min-width:165px;display:grid;gap:5px}.editbox select,.editbox textarea{width:100%;padding:6px;border:1px solid #dce3ee;border-radius:7px;font:inherit;font-size:12px}.mobilebrand{display:none}.school-login-title{font-size:17px;font-weight:850;color:#9a7227;margin-bottom:10px}.mobile-school-name{display:none;text-align:center;font-weight:850;color:#9a7227;margin:-8px 0 16px}.school-header-name{font-size:13px;font-weight:850;color:#9a7227;letter-spacing:.5px;margin-bottom:3px}.admin-menu-wrap{position:relative}.menu-trigger{font-size:22px;line-height:1;min-width:36px;padding:5px 10px!important}.admin-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px #10182726}.admin-menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:8px;color:var(--ink);font-weight:700;font-size:13px}.admin-menu button:hover{background:#f5e9c9}
+@media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 16px;flex-direction:row;align-items:center}.side-bottom{display:none}.main{padding:20px 15px}.loginpage{grid-template-columns:1fr}.loginintro{display:none}.loginright{min-height:100vh}.mobilebrand{display:flex;justify-content:center;margin-bottom:18px}.mobile-school-name{display:block}.topbar h1{font-size:22px}}
+@media(max-width:540px){.grid,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.main{padding:16px 12px}.loginbox{padding:23px 19px}.topbar{align-items:flex-start;flex-direction:column}.userpill{max-width:100%;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div id="loginView" class="loginpage">
+  <section class="loginintro">
+    <div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
+    <p style="font-size:18px;font-weight:800;letter-spacing:.4px;color:#e3bd63;margin:24px 0 0">Public School Hyderabad</p>
+    <h1>Better meals<br>start with<br><span style="color:#e3bd63">honest feedback.</span></h1>
+    <p>A simple, secure way for House Captains and school management to collect, review and understand daily mess feedback.</p>
+    <p>✓ Six houses · ✓ Daily meal reviews · ✓ Role-based access</p>
+  </section>
+  <section class="loginright"><div style="width:min(100%,420px)">
+    <div class="mobilebrand brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
+    <div class="mobile-school-name">Public School Hyderabad</div>
+    <div class="loginbox"><div class="school-login-title">Public School Hyderabad</div><div class="eyebrow">Welcome back</div><h2>Sign in to MessTrack</h2><div class="muted">Use the User ID and password assigned to you.</div>
+      <div id="loginMessage"></div>
+      <form id="loginForm">
+        <div class="field"><label for="userCode">USER ID</label><input id="userCode" autocomplete="username" required placeholder="e.g. HC001"></div>
+        <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
+        <button class="btn" id="loginButton">Sign in securely →</button>
+      </form><div class="foot">Authorized school personnel only · Created by Jullious</div>
+    </div>
+  </div></section>
+</div>
+
+<div id="appView" class="shell hidden">
+  <aside class="sidebar"><div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>Management portal</small></div></div><div class="side-bottom">Public School Hyderabad<br>Secure review workspace</div></aside>
+  <main class="main">
+    <header class="topbar"><div><div class="school-header-name">Public School Hyderabad</div><div class="eyebrow" id="roleLabel">MESS TRACK</div><h1 id="welcomeTitle">Dashboard</h1></div><div class="userpill"><div class="avatar" id="avatar">U</div><span id="userLabel">User</span><div id="adminMenuWrap" class="admin-menu-wrap hidden"><button class="btn ghost menu-trigger" id="adminMenuButton" type="button" aria-label="Admin menu" aria-expanded="false">⋮</button><div id="adminMenu" class="admin-menu hidden"><button type="button" data-admin-view="captains">Manage House Captain</button><button type="button" data-admin-view="manager">Manage Mess Manager</button></div></div><button class="btn ghost" id="logoutButton" style="padding:7px 10px">Log out</button></div></header>
+    <div id="appMessage"></div>
+
+    <section id="captainPanel" class="hidden">
+      <div class="grid">
+        <div class="card"><div class="statlabel">Your assigned house</div><div class="stat" id="captainHouse">—</div><div class="statnote">House Captain access</div></div>
+        <div class="card"><div class="statlabel">Your user ID</div><div class="stat" id="captainCode">—</div><div class="statnote">Authenticated account</div></div>
+        <div class="card"><div class="statlabel">Review frequency</div><div class="stat">Daily</div><div class="statnote">Breakfast · Lunch · Dinner</div></div>
+      </div>
+      <div class="card"><div class="sectionhead"><div><h2>Submit a daily mess review</h2><div class="muted">Student feedback is submitted anonymously under your house.</div></div></div>
+        <form id="reviewForm" class="formgrid">
+          <div class="field"><label for="mealDate">MEAL DATE</label><input type="date" id="mealDate" required></div>
+          <div class="field"><label for="mealType">MEAL</label><select id="mealType"><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select></div>
+          <div class="field"><label for="rating">RATING (1–5)</label><select id="rating"><option value="5">5 — Excellent</option><option value="4">4 — Very good</option><option value="3">3 — Good</option><option value="2">2 — Needs improvement</option><option value="1">1 — Poor</option></select></div>
+          <div class="field full"><label for="feedback">FEEDBACK (OPTIONAL)</label><textarea id="feedback" maxlength="2000" placeholder="Comments about taste, quality, quantity or hygiene..."></textarea></div>
+          <div class="field full"><button class="btn" id="submitReview">Submit review</button></div>
+        </form>
+      </div>
+      <div class="card"><div class="sectionhead"><div><h2>Your house's recent reviews</h2><div class="muted">A reopened review can be corrected here.</div></div><button class="btn secondary" id="refreshCaptain">Refresh</button></div><div id="captainReviews" class="tablewrap"></div></div>
+    </section>
+
+    <section id="managementPanel" class="hidden">
+      <div class="grid">
+        <div class="card"><div class="statlabel">Registered houses</div><div class="stat">6</div><div class="statnote">All school houses</div></div>
+        <div class="card"><div class="statlabel">Your access</div><div class="stat" id="managementRole" style="font-size:21px">Management</div><div class="statnote">All-house review visibility</div></div>
+        <div class="card"><div class="statlabel">Review records loaded</div><div class="stat" id="reviewCount">—</div><div class="statnote">Based on your access policies</div></div>
+      </div>
+      <div class="card"><div class="sectionhead"><div><h2>All house reviews</h2><div class="muted">Data visibility is controlled by Supabase policies.</div></div><button class="btn secondary" id="refreshManagement">Refresh</button></div><div id="managementReviews" class="tablewrap"></div></div>
+
+      <div class="card">
+        <div class="sectionhead"><div><h2>Monthly review summary</h2><div class="muted">Saved monthly results for all six houses and the overall school summary.</div></div></div>
+        <div class="formgrid">
+          <div class="field"><label for="summaryMonth">SELECT MONTH</label><input type="month" id="summaryMonth"></div>
+          <div class="field" style="justify-content:end"><button class="btn secondary" id="loadSummary" type="button">Generate summary</button></div>
+        </div>
+        <div id="summaryMessage" class="muted" style="margin:10px 0"></div>
+        <div id="monthlySummary" class="tablewrap"><div class="empty">Choose a month and generate its summary.</div></div>
+      </div>
+
+      <div class="card" id="reviewDeletionCard">
+        <div class="sectionhead"><div><h2>Export &amp; delete daily reviews</h2><div class="muted">Export a month's daily reviews before permanently deleting them. Saved monthly summaries are not deleted.</div></div></div>
+        <div class="formgrid">
+          <div class="field"><label for="deleteReviewMonth">SELECT MONTH</label><input type="month" id="deleteReviewMonth"></div>
+          <div class="field" style="justify-content:end;gap:8px">
+            <button class="btn secondary" id="exportMonthReviews" type="button">Download monthly CSV</button>
+            <button class="btn" id="deleteMonthReviews" type="button" disabled>Delete all daily reviews for this month</button>
+          </div>
+        </div>
+        <div id="deleteMonthMessage" class="muted" style="margin-top:10px">Download the CSV first to enable monthly deletion.</div>
+      </div>
+
+      <section id="captainAdminSection" class="card hidden">
+        <div class="sectionhead"><div><h2>Manage House Captains</h2><div class="muted">Super Admin only. Previous accounts are disabled; review history remains.</div></div><button class="btn secondary" id="refreshCaptains" type="button">Refresh list</button></div>
+        <div id="captainAdminMessage"></div><div id="captainList" class="tablewrap"><div class="empty">Loading House Captains…</div></div>
+        <div class="section"><h2 style="font-size:16px;margin:0 0 12px">Replace a House Captain</h2>
+          <div class="notice">The new login is created first. The previous captain is disabled after the replacement profile is saved.</div>
+          <form id="replaceCaptainForm" class="formgrid">
+            <div class="field"><label for="newCaptainHouse">HOUSE</label><select id="newCaptainHouse" required><option value="">Select house</option><option value="H1">Rumi House</option><option value="H2">Tipu House</option><option value="H3">Ghazali House</option><option value="H4">Sina House</option><option value="H5">Latif House</option><option value="H6">Ayesha House</option></select></div>
+            <div class="field"><label for="newCaptainName">NEW CAPTAIN NAME</label><input id="newCaptainName" maxlength="100" required></div>
+            <div class="field"><label for="newCaptainCode">NEW USER ID</label><input id="newCaptainCode" maxlength="40" required placeholder="e.g. HC007"></div>
+            <div class="field"><label for="newCaptainEmail">EMAIL ADDRESS</label><input id="newCaptainEmail" type="email" maxlength="254" required></div>
+            <div class="field full"><label for="newCaptainPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newCaptainPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="field full"><button class="btn" id="replaceCaptainButton">Replace House Captain</button></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="managerAdminSection" class="card hidden">
+        <div class="sectionhead"><div><h2>Manage Mess Manager</h2><div class="muted">Super Admin only. Replace the current manager account.</div></div><button class="btn secondary" id="refreshManager" type="button">Refresh</button></div>
+        <div id="managerAdminMessage"></div><div id="managerList" class="tablewrap"><div class="empty">Loading Mess Manager…</div></div>
+        <div class="section"><h2 style="font-size:16px;margin:0 0 12px">Replace Mess Manager</h2>
+          <div class="notice">Enter the new manager's details. The previous manager's login will be disabled after successful replacement.</div>
+          <form id="replaceManagerForm" class="formgrid">
+            <div class="field"><label for="newManagerName">NEW MANAGER NAME</label><input id="newManagerName" maxlength="100" required></div>
+            <div class="field"><label for="newManagerCode">NEW USER ID</label><input id="newManagerCode" maxlength="40" required placeholder="e.g. MM002"></div>
+            <div class="field"><label for="newManagerEmail">EMAIL ADDRESS</label><input id="newManagerEmail" type="email" maxlength="254" required></div>
+            <div class="field"><label for="newManagerPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newManagerPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="field full"><button class="btn" id="replaceManagerButton">Replace Mess Manager</button></div>
+          </form>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const SUPABASE_URL = "https://uoftyqpfeqgdifhfsprn.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EhY3fBCfEvdw97xrAR3eug_l5Eyf7PB";
+  const LOGIN_FUNCTION = `${SUPABASE_URL}/functions/v1/user-login`;
+  const ACCOUNT_FUNCTION = `${SUPABASE_URL}/functions/v1/manage-house-captain`;
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let profile = null;
+
+  const $ = id => document.getElementById(id);
+  const houseNames = {H1:"Rumi House",H2:"Tipu House",H3:"Ghazali House",H4:"Sina House",H5:"Latif House",H6:"Ayesha House"};
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const nice = value => String(value || "").replace(/_/g," ").replace(/\b\w/g,c=>c.toUpperCase());
+  const showMessage = (id,msg,type="error") => { $(id).innerHTML = `<div class="message ${type}">${escapeHtml(msg)}</div>`; };
+  const clearMessage = id => { $(id).innerHTML = ""; };
+  const today = new Date();
+  const localDate = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+
+  async function signInWithUserCode(user_code,password) {
+    const response = await fetch(LOGIN_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`},body:JSON.stringify({user_code:user_code.trim().toUpperCase(),password})});
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || data.message || `Login service returned ${response.status}.`);
+    if (!data.access_token || !data.refresh_token || !data.profile) throw new Error("Login service response is incomplete. Check the user-login Edge Function.");
+    const {error} = await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
+    if (error) throw error;
+    return data.profile;
+  }
+
+  async function callAccountFunction(payload) {
+    const {data:{session},error} = await sb.auth.getSession();
+    if (error || !session?.access_token) throw new Error("Your session has expired. Please sign in again.");
+    const response = await fetch(ACCOUNT_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${session.access_token}`},body:JSON.stringify(payload)});
+    const data = await response.json().catch(()=>({}));
+    if (!response.ok) throw new Error(data.error || `Account service returned ${response.status}.`);
+    return data;
+  }
+
+  function showLogin() {
+    $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden");
+    $("captainAdminSection").classList.add("hidden"); $("managerAdminSection").classList.add("hidden");
+    $("adminMenuWrap").classList.add("hidden"); $("adminMenu").classList.add("hidden");
+    profile = null;
+  }
+
+  function showApp(p) {
+    profile = p;
+    $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+    const display = p.display_name || p.user_code || "User";
+    $("userLabel").textContent = display; $("avatar").textContent = display.slice(0,1).toUpperCase();
+    $("welcomeTitle").textContent = `Welcome, ${display}`; $("roleLabel").textContent = nice(p.role);
+    clearMessage("appMessage");
+    if (p.role === "house_captain") {
+      $("captainPanel").classList.remove("hidden"); $("managementPanel").classList.add("hidden");
+      $("captainHouse").textContent = houseNames[p.house_code] || p.house_code || "Unassigned";
+      $("captainCode").textContent = p.user_code || "—"; $("mealDate").value = localDate;
+      loadCaptainReviews();
+    } else if (p.role === "mess_manager" || p.role === "super_admin") {
+      $("managementPanel").classList.remove("hidden"); $("captainPanel").classList.add("hidden");
+      $("managementRole").textContent = nice(p.role);
+      const isAdmin = p.role === "super_admin";
+      $("captainAdminSection").classList.add("hidden");
+      $("managerAdminSection").classList.add("hidden");
+      $("adminMenuWrap").classList.toggle("hidden",!isAdmin);
+      $("adminMenu").classList.add("hidden");
+      $("adminMenuButton").setAttribute("aria-expanded","false");
+      $("summaryMonth").value = localDate.slice(0,7);
+      loadManagementReviews();
+      loadMonthlySummary();
+    } else {
+      $("captainPanel").classList.add("hidden"); $("managementPanel").classList.add("hidden");
+      showMessage("appMessage","Your account has an unrecognized role. Please contact the Super Admin.");
+    }
+  }
+
+  async function loadCaptainReviews() {
+    $("captainReviews").innerHTML = '<div class="empty">Loading reviews…</div>';
+    const {data,error} = await sb.from("daily_reviews").select("id,meal_date,meal_type,rating,feedback,is_reopened").eq("house_code",profile.house_code).order("meal_date",{ascending:false}).limit(50);
+    if (error) { $("captainReviews").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; return; }
+    renderReviews("captainReviews",data || []);
+  }
+
+  async function loadManagementReviews() {
+    $("managementReviews").innerHTML = '<div class="empty">Loading reviews…</div>';
+    const {data,error} = await sb.from("daily_reviews").select("id,house_code,meal_date,meal_type,rating,feedback,is_reopened").order("meal_date",{ascending:false}).limit(500);
+    if (error) { $("managementReviews").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`; $("reviewCount").textContent="—"; return; }
+    $("reviewCount").textContent = String((data || []).length);
+    renderReviews("managementReviews",data || []);
+  }
+
+  function renderReviews(target,rows) {
+    if (!rows.length) { $(target).innerHTML = '<div class="empty">No reviews submitted yet.</div>'; return; }
+    const managerView = target === "managementReviews";
+    const head = `<table><thead><tr>${managerView?"<th>House</th>":""}<th>Date</th><th>Meal</th><th>Rating</th><th>Feedback</th><th>Status</th><th>Action</th></tr></thead><tbody>`;
+    const body = rows.map(r => {
+      const status = r.is_reopened ? '<span class="tag warn">Reopened</span>' : '<span class="tag good">Submitted</span>';
+      let action = managerView
+        ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${r.is_reopened ? '<span class="muted">Awaiting correction</span>' : `<button class="actionbtn" data-reopen="${escapeHtml(r.id)}">Reopen</button>`}<button class="actionbtn" style="background:#fff0f1;color:#a92f3e" data-delete-review="${escapeHtml(r.id)}">Delete</button></div>`
+        : (r.is_reopened ? `<div class="editbox"><select id="rating-${escapeHtml(r.id)}"><option value="5" ${Number(r.rating)===5?"selected":""}>5 — Excellent</option><option value="4" ${Number(r.rating)===4?"selected":""}>4 — Very good</option><option value="3" ${Number(r.rating)===3?"selected":""}>3 — Good</option><option value="2" ${Number(r.rating)===2?"selected":""}>2 — Needs improvement</option><option value="1" ${Number(r.rating)===1?"selected":""}>1 — Poor</option></select><textarea id="feedback-${escapeHtml(r.id)}" maxlength="2000">${escapeHtml(r.feedback || "")}</textarea><button class="actionbtn" data-correct="${escapeHtml(r.id)}">Save correction</button></div>` : '<span class="muted">—</span>');
+      return `<tr>${managerView?`<td>${escapeHtml(houseNames[r.house_code] || r.house_code)}</td>`:""}<td>${escapeHtml(r.meal_date)}</td><td>${escapeHtml(nice(r.meal_type))}</td><td><span class="tag">${escapeHtml(r.rating)} / 5</span></td><td>${escapeHtml(r.feedback || "—")}</td><td>${status}</td><td>${action}</td></tr>`;
+    }).join("");
+    $(target).innerHTML = head + body + "</tbody></table>";
+
+    $(target).querySelectorAll("[data-reopen]").forEach(btn => btn.addEventListener("click",async()=>{
+      btn.disabled=true; btn.textContent="Reopening…";
+      const {error} = await sb.rpc("reopen_daily_review",{p_review_id:btn.dataset.reopen});
+      if (error) { showMessage("appMessage",`Could not reopen review: ${error.message}`); btn.disabled=false; btn.textContent="Reopen"; }
+      else { showMessage("appMessage","Review reopened. The House Captain can now correct it.","success"); await loadManagementReviews(); }
+    }));
+    $(target).querySelectorAll("[data-delete-review]").forEach(btn => btn.addEventListener("click",async()=>{
+      if (!["super_admin","mess_manager"].includes(profile?.role)) return;
+      const id=btn.dataset.deleteReview;
+      if(!confirm("Permanently delete this daily review? This cannot be undone."))return;
+      btn.disabled=true;btn.textContent="Deleting…";
+      const {error}=await sb.from("daily_reviews").delete().eq("id",id).select("id").maybeSingle();
+      if(error){showMessage("appMessage",`Could not delete review: ${error.message}`);btn.disabled=false;btn.textContent="Delete";}
+      else{showMessage("appMessage","Daily review permanently deleted.","success");await loadManagementReviews();}
+    }));
+    $(target).querySelectorAll("[data-correct]").forEach(btn => btn.addEventListener("click",async()=>{
+      const id=btn.dataset.correct, rating=Number($(`rating-${id}`).value), feedback=$(`feedback-${id}`).value.trim();
+      btn.disabled=true; btn.textContent="Saving…";
+      const {error}=await sb.rpc("correct_daily_review",{p_review_id:id,p_rating:rating,p_feedback:feedback || null});
+      if(error){showMessage("appMessage",`Correction not saved: ${error.message}`);btn.disabled=false;btn.textContent="Save correction";}
+      else{showMessage("appMessage","Correction saved successfully.","success");await loadCaptainReviews();}
+    }));
+  }
+
+  async function loadHouseCaptains() {
+    if(profile?.role!=="super_admin")return;
+    $("captainList").innerHTML='<div class="empty">Loading House Captains…</div>'; clearMessage("captainAdminMessage");
+    try {
+      const data=await callAccountFunction({action:"list"}), rows=data.captains || [];
+      $("captainList").innerHTML=rows.length?`<table><thead><tr><th>House</th><th>Captain</th><th>User ID</th><th>Status</th></tr></thead><tbody>${rows.map(c=>`<tr><td>${escapeHtml(houseNames[c.house_code]||c.house_code)}</td><td>${escapeHtml(c.display_name||"—")}</td><td>${escapeHtml(c.user_code||"—")}</td><td><span class="tag good">Active</span></td></tr>`).join("")}</tbody></table>`:'<div class="empty">No active House Captain profiles found.</div>';
+    } catch(e){$("captainList").innerHTML='<div class="empty">Could not load House Captains.</div>';showMessage("captainAdminMessage",e.message);}
+  }
+
+  async function loadMessManager() {
+    if(profile?.role!=="super_admin")return;
+    $("managerList").innerHTML='<div class="empty">Loading Mess Manager…</div>'; clearMessage("managerAdminMessage");
+    try {
+      const data=await callAccountFunction({action:"list"}), m=data.manager;
+      $("managerList").innerHTML=m?`<table><thead><tr><th>Manager</th><th>User ID</th><th>Status</th></tr></thead><tbody><tr><td>${escapeHtml(m.display_name||"—")}</td><td>${escapeHtml(m.user_code||"—")}</td><td><span class="tag good">Active</span></td></tr></tbody></table>`:'<div class="empty">No active Mess Manager profile found.</div>';
+    } catch(e){$("managerList").innerHTML='<div class="empty">Could not load Mess Manager.</div>';showMessage("managerAdminMessage",e.message);}
+  }
+
+  async function loadMonthlySummary() {
+    if (!profile || !["mess_manager", "super_admin"].includes(profile.role)) return;
+    const month = $("summaryMonth").value;
+    if (!/^\d{4}-\d{2}$/.test(month)) {
+      $("monthlySummary").innerHTML = '<div class="empty">Select a valid month.</div>';
+      return;
+    }
+
+    const monthStart = `${month}-01`;
+    $("monthlySummary").innerHTML = '<div class="empty">Loading saved monthly summaries…</div>';
+    $("summaryMessage").textContent = "Reading the saved monthly summaries. Archived daily reviews are not needed.";
+
+    const { data, error } = await sb
+      .from("monthly_summaries")
+      .select("house_code,month_start,total_reviews,average_rating,breakfast_count,breakfast_average,lunch_count,lunch_average,dinner_count,dinner_average,manager_summary")
+      .eq("month_start", monthStart)
+      .in("house_code", ["H1", "H2", "H3", "H4", "H5", "H6", "ALL"]);
+
+    if (error) {
+      $("monthlySummary").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
+      $("summaryMessage").textContent = "Could not load saved monthly summaries.";
+      return;
+    }
+
+    const rows = data || [];
+    if (!rows.length) {
+      $("monthlySummary").innerHTML = '<div class="empty">No saved summary exists for this month yet. The monthly summary must be generated before the daily reviews are archived.</div>';
+      $("summaryMessage").textContent = `${month}: no saved monthly report was found.`;
+      return;
+    }
+
+    const byHouse = Object.fromEntries(rows.map(row => [row.house_code, row]));
+    const formatAverage = value => value === null || value === undefined ? "—" : Number(value).toFixed(2);
+    const formatMeal = (count, average) => `${Number(count || 0)} reviews · ${formatAverage(average)} / 5`;
+    const houseOrder = ["H1", "H2", "H3", "H4", "H5", "H6", "ALL"];
+    const body = houseOrder.filter(code => byHouse[code]).map(code => {
+      const row = byHouse[code];
+      const label = code === "ALL" ? "All houses — overall" : (houseNames[code] || code);
+      return `<tr>
+        <td><strong>${escapeHtml(label)}</strong></td>
+        <td>${Number(row.total_reviews || 0)}</td>
+        <td><span class="tag">${formatAverage(row.average_rating)} / 5</span></td>
+        <td>${formatMeal(row.breakfast_count, row.breakfast_average)}</td>
+        <td>${formatMeal(row.lunch_count, row.lunch_average)}</td>
+        <td>${formatMeal(row.dinner_count, row.dinner_average)}</td>
+      </tr>`;
+    }).join("");
+
+    const overall = byHouse.ALL;
+    const managerSummary = overall?.manager_summary || rows.find(row => row.manager_summary)?.manager_summary;
+    $("monthlySummary").innerHTML = `<table>
+      <thead><tr><th>House</th><th>Total reviews</th><th>Average rating</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+      <tbody>${body}</tbody>
+    </table>${managerSummary ? `<div style="padding:14px 15px;border-top:1px solid var(--line)"><strong>Management summary</strong><p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(managerSummary)}</p></div>` : ""}`;
+
+    const total = overall ? Number(overall.total_reviews || 0) : rows.reduce((sum, row) => sum + Number(row.total_reviews || 0), 0);
+    const average = overall ? formatAverage(overall.average_rating) : "—";
+    $("summaryMessage").textContent = `${month}: ${total} total reviews · Overall average ${average} / 5 · ${rows.length} saved summary row(s).`;
+  }
+
+  let exportedReviewMonth = null;
+
+  async function fetchAllReviewsForMonth(month) {
+    if (!/^\d{4}-\d{2}$/.test(month)) throw new Error("Please select a valid month.");
+    const start = `${month}-01`;
+    const [year, monthNumber] = month.split("-").map(Number);
+    const endDate = new Date(year, monthNumber, 0).getDate();
+    const end = `${month}-${String(endDate).padStart(2,"0")}`;
+    const all = [];
+    const pageSize = 1000;
+    for (let from = 0; ; from += pageSize) {
+      const to = from + pageSize - 1;
+      const {data,error} = await sb.from("daily_reviews")
+        .select("id,house_code,meal_date,meal_type,rating,feedback,is_reopened,created_at")
+        .gte("meal_date",start).lte("meal_date",end)
+        .order("meal_date",{ascending:true}).order("id",{ascending:true})
+        .range(from,to);
+      if(error) throw error;
+      const batch=data||[];
+      all.push(...batch);
+      if(batch.length < pageSize) break;
+    }
+    return all;
+  }
+
+  function downloadReviewsCsv(rows,filename) {
+    const columns=["id","house_code","meal_date","meal_type","rating","feedback","is_reopened","created_at"];
+    const csvCell=value=>{
+      let text=String(value ?? "");
+      if(/^[\s]*[=+\-@]/.test(text)) text="'"+text;
+      return `"${text.replace(/"/g,'""')}"`;
+    };
+    const csv=[columns.join(","),...rows.map(row=>columns.map(col=>csvCell(row[col])).join(","))].join("\r\n");
+    const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement("a");a.href=url;a.download=filename;
+    document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+  }
+
+  $("deleteReviewMonth").value = localDate.slice(0,7);
+  $("exportMonthReviews").addEventListener("click",async()=>{
+    if(!["super_admin","mess_manager"].includes(profile?.role))return;
+    const month=$("deleteReviewMonth").value,btn=$("exportMonthReviews");
+    btn.disabled=true;btn.textContent="Preparing CSV…";
+    $("deleteMonthReviews").disabled=true;
+    $("deleteMonthMessage").textContent="Fetching all reviews for the selected month…";
+    try{
+      const rows=await fetchAllReviewsForMonth(month);
+      downloadReviewsCsv(rows,`MessTrack-daily-reviews-${month}.csv`);
+      exportedReviewMonth=month;
+      $("deleteMonthReviews").disabled=false;
+      $("deleteMonthMessage").textContent=`Downloaded ${rows.length} review(s) for ${month}. You can now permanently delete this month's daily reviews.`;
+    }catch(err){
+      exportedReviewMonth=null;
+      $("deleteMonthMessage").textContent=`Export failed: ${err.message}. Deletion remains disabled.`;
+    }finally{btn.disabled=false;btn.textContent="Download monthly CSV";}
+  });
+
+  $("deleteMonthReviews").addEventListener("click",async()=>{
+    if(!["super_admin","mess_manager"].includes(profile?.role))return;
+    const month=$("deleteReviewMonth").value;
+    if(!month || exportedReviewMonth!==month){
+      $("deleteMonthMessage").textContent="Download the CSV for this exact month before deleting.";
+      $("deleteMonthReviews").disabled=true;return;
+    }
+    if(!confirm(`PERMANENT DELETION: Delete every daily review dated in ${month} across all six houses? The downloaded CSV is your backup. Monthly summaries will be kept. This cannot be undone.`))return;
+    const btn=$("deleteMonthReviews");btn.disabled=true;btn.textContent="Deleting…";
+    try{
+      const start=`${month}-01`;
+      const [year,monthNumber]=month.split("-").map(Number);
+      const end=`${month}-${String(new Date(year,monthNumber,0).getDate()).padStart(2,"0")}`;
+      const {data,error}=await sb.from("daily_reviews").delete()
+        .gte("meal_date",start).lte("meal_date",end).select("id");
+      if(error)throw error;
+      exportedReviewMonth=null;
+      $("deleteMonthMessage").textContent=`Deleted ${data?.length ?? 0} daily review(s) for ${month}. Monthly summaries were preserved.`;
+      await loadManagementReviews();
+      await loadMonthlySummary();
+    }catch(err){
+      $("deleteMonthMessage").textContent=`Deletion failed: ${err.message}`;
+    }finally{btn.disabled=true;btn.textContent="Delete all daily reviews for this month";}
+  });
+  $("deleteReviewMonth").addEventListener("change",()=>{
+    exportedReviewMonth=null;
+    $("deleteMonthReviews").disabled=true;
+    $("deleteMonthMessage").textContent="Download the CSV for the newly selected month before deleting.";
+  });
+
+  $("loginForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage("loginMessage");
+    const btn=$("loginButton");btn.disabled=true;btn.textContent="Signing in…";
+    try{const p=await signInWithUserCode($("userCode").value,$("password").value);showApp(p);}
+    catch(err){showMessage("loginMessage",err.message||"Sign-in failed.");}
+    finally{btn.disabled=false;btn.textContent="Sign in securely →";}
+  });
+
+  $("reviewForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage("appMessage");
+    const btn=$("submitReview");btn.disabled=true;btn.textContent="Submitting…";
+    try{
+      const {data:authData,error:authError}=await sb.auth.getUser();
+      if(authError||!authData.user)throw new Error("Your session has expired. Please sign in again.");
+      const payload={house_code:profile.house_code,meal_date:$("mealDate").value,meal_type:$("mealType").value,rating:Number($("rating").value),feedback:$("feedback").value.trim()||null,submitted_by:authData.user.id};
+      const {error}=await sb.from("daily_reviews").insert(payload);
+      if(error)throw error;
+      showMessage("appMessage","Your daily review was submitted successfully.","success");$("feedback").value="";await loadCaptainReviews();
+    }catch(err){showMessage("appMessage",`Review not submitted: ${err.message||err}`);}
+    finally{btn.disabled=false;btn.textContent="Submit review";}
+  });
+
+  $("replaceCaptainForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage("captainAdminMessage");
+    if(profile?.role!=="super_admin"){showMessage("captainAdminMessage","Only the Super Admin can replace House Captains.");return;}
+    const payload={action:"replace",house_code:$("newCaptainHouse").value,display_name:$("newCaptainName").value.trim(),user_code:$("newCaptainCode").value.trim().toUpperCase(),email:$("newCaptainEmail").value.trim(),password:$("newCaptainPassword").value};
+    if(!confirm(`Replace the current House Captain for ${houseNames[payload.house_code]||payload.house_code}? The previous login will be disabled; historical reviews will remain.`))return;
+    const btn=$("replaceCaptainButton");btn.disabled=true;btn.textContent="Replacing…";
+    try{const result=await callAccountFunction(payload);showMessage("captainAdminMessage",result.message||"House Captain replaced successfully.","success");$("replaceCaptainForm").reset();await loadHouseCaptains();}
+    catch(err){showMessage("captainAdminMessage",err.message||"Could not replace House Captain.");}
+    finally{btn.disabled=false;btn.textContent="Replace House Captain";}
+  });
+
+  $("replaceManagerForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage("managerAdminMessage");
+    if(profile?.role!=="super_admin"){showMessage("managerAdminMessage","Only the Super Admin can replace the Mess Manager.");return;}
+    const payload={action:"replace_manager",display_name:$("newManagerName").value.trim(),user_code:$("newManagerCode").value.trim().toUpperCase(),email:$("newManagerEmail").value.trim(),password:$("newManagerPassword").value};
+    if(!confirm("Replace the current Mess Manager? The previous manager login will be disabled."))return;
+    const btn=$("replaceManagerButton");btn.disabled=true;btn.textContent="Replacing…";
+    try{const result=await callAccountFunction(payload);showMessage("managerAdminMessage",result.message||"Mess Manager replaced successfully.","success");$("replaceManagerForm").reset();await loadMessManager();}
+    catch(err){showMessage("managerAdminMessage",err.message||"Could not replace Mess Manager.");}
+    finally{btn.disabled=false;btn.textContent="Replace Mess Manager";}
+  });
+
+  $("adminMenuButton").addEventListener("click",()=>{
+    if(profile?.role!=="super_admin")return;
+    const menu=$("adminMenu"), opening=menu.classList.contains("hidden");
+    menu.classList.toggle("hidden",!opening);
+    $("adminMenuButton").setAttribute("aria-expanded",String(opening));
+  });
+  $("adminMenu").querySelectorAll("[data-admin-view]").forEach(item=>item.addEventListener("click",()=>{
+    if(profile?.role!=="super_admin")return;
+    const view=item.dataset.adminView;
+    $("adminMenu").classList.add("hidden");
+    $("adminMenuButton").setAttribute("aria-expanded","false");
+    $("captainAdminSection").classList.toggle("hidden",view!=="captains");
+    $("managerAdminSection").classList.toggle("hidden",view!=="manager");
+    if(view==="captains")loadHouseCaptains();
+    if(view==="manager")loadMessManager();
+    (view==="captains"?$("captainAdminSection"):$("managerAdminSection")).scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  document.addEventListener("click",e=>{
+    if(!$("adminMenuWrap").contains(e.target)){
+      $("adminMenu").classList.add("hidden");
+      $("adminMenuButton").setAttribute("aria-expanded","false");
+    }
+  });
+  $("refreshCaptains").addEventListener("click",loadHouseCaptains);
+  $("refreshManager").addEventListener("click",loadMessManager);
+  $("refreshCaptain").addEventListener("click",loadCaptainReviews);
+  $("refreshManagement").addEventListener("click",loadManagementReviews);
+  $("loadSummary").addEventListener("click",loadMonthlySummary);
+  $("logoutButton").addEventListener("click",async()=>{await sb.auth.signOut();showLogin();});
+
+  // Restore a valid existing Supabase session after a page refresh.
+  sb.auth.getSession().then(({data,error})=>{
+    if(error||!data.session)return;
+    sb.from("profiles").select("id,user_code,display_name,role,house_code").eq("id",data.session.user.id).maybeSingle()
+      .then(({data:p,error:profileError})=>{if(!profileError&&p)showApp(p);});
+  });
+})();
+</script>
+</body>
+</html>
