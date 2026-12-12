@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#101827">
-<meta name="google-site-verification" content="Y9_vwVJzJup45a0wfPlNVzfPepFUTFAtnP3Dyq3__Ls" />
+<meta name="theme-color" content="#f5f1e8">
+<meta name="google-site-verification" content="Y9_vwVJzJup45a0wfPlNVzfPepFUTFAtnP3Dyq3__Ls">
 <title>MessTrack | School Mess Reviews</title>
-<meta name="description" content="MessTrack is a secure school mess review platform for Public School Hyderabad. Collect daily anonymous student feedback, compare six houses, and review monthly mess performance.">
+<meta name="description" content="MessTrack is a secure school mess review platform for Public School Hyderabad. Publicly view the Hostel Food Student Committee and securely manage daily anonymous mess reviews.">
 <meta name="application-name" content="MessTrack">
 <meta property="og:title" content="MessTrack | Public School Hyderabad">
-<meta property="og:description" content="A simple, secure platform for daily school mess reviews and monthly performance summaries.">
+<meta property="og:description" content="A simple, secure platform for daily school mess reviews and student committee information.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jullious-ux.github.io/MessTrack/">
 <link rel="canonical" href="https://jullious-ux.github.io/MessTrack/">
@@ -17,12 +17,182 @@
 <style>
 :root{--bg:#f5f1e8;--ink:#182235;--muted:#687386;--navy:#101827;--blue:#d5a84b;--line:#e5dfd2;--green:#16865b;--red:#c43c4b;--gold-dark:#9a7227;--panel:#1d2d44}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}.shell{min-height:100vh;display:grid;grid-template-columns:245px 1fr}.sidebar{background:var(--navy);color:white;padding:25px 19px;display:flex;flex-direction:column;gap:25px}.brand{display:flex;align-items:center;gap:11px}.logo{width:43px;height:43px;border-radius:13px;background:#d5a84b;color:#101827;display:grid;place-items:center;font-size:22px}.brand strong{display:block;font-size:19px}.brand small{color:#d7c28f}.side-bottom{margin-top:auto;color:#8fa0b8;font-size:12px}.main{min-width:0;padding:28px 32px}.topbar,.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px}.topbar{margin-bottom:25px}.eyebrow{color:var(--gold-dark);font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:1.3px}.topbar h1{font-size:26px;margin:4px 0}.userpill{background:#fffdf8;border:1px solid var(--line);padding:7px 11px;border-radius:99px;display:flex;align-items:center;gap:9px;font-size:13px}.avatar{width:29px;height:29px;border-radius:50%;background:#f5e9c9;color:#76591f;display:grid;place-items:center;font-weight:800}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:19px;margin-top:18px}.statlabel{font-size:12px;color:var(--muted);font-weight:650}.stat{font-size:29px;font-weight:800;margin-top:4px}.statnote,.muted{color:var(--muted);font-size:12px}.section{margin-top:20px}.sectionhead{margin-bottom:13px}.sectionhead h2{font-size:17px;margin:0}.btn{border:0;background:#d5a84b;color:#101827;padding:10px 15px;border-radius:10px;font-weight:750}.btn.secondary{background:#f5e9c9;color:#6e5018}.btn.ghost{background:#fffdf8;color:#526078;border:1px solid var(--line)}.btn:disabled{opacity:.55;cursor:wait}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.field{display:flex;flex-direction:column;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:750;color:#526078}.field input,.field select,.field textarea{width:100%;padding:10px 11px;border:1px solid #dce3ee;border-radius:9px;background:white;color:var(--ink)}.field textarea{min-height:85px}.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:white}table{border-collapse:collapse;width:100%;min-width:580px}th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);font-size:13px;vertical-align:top}th{color:#718096;background:#faf7ef;font-size:10px;text-transform:uppercase;letter-spacing:.6px}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:3px 8px;border-radius:99px;background:#f5e9c9;color:#76591f;font-size:11px;font-weight:800}.good{background:#eaf8f1;color:#16865b}.warn{background:#fff5dc;color:#9a6712}.notice{padding:11px 13px;border-radius:10px;background:#fbf2dc;color:#76591f;border:1px solid #ead7a8;font-size:12px;margin-bottom:13px}.message{padding:10px 12px;border-radius:9px;font-size:13px;margin:10px 0}.error{background:#fff0f1;color:#a92f3e}.success{background:#eaf8f1;color:#126a47}.empty{padding:25px;text-align:center;color:#8490a2;font-size:13px}.loginpage{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;background:var(--navy)}.loginintro{padding:7vw;display:flex;flex-direction:column;justify-content:center;color:white;background:linear-gradient(145deg,#101827,#1d2d44)}.loginintro h1{font-size:clamp(38px,5vw,60px);line-height:1.05;margin:28px 0 14px}.loginintro p{color:#bdcadd;max-width:450px}.loginright{display:grid;place-items:center;padding:25px;background:#f5f1e8}.loginbox{width:min(100%,420px);background:white;border:1px solid var(--line);border-radius:20px;padding:30px}.loginbox h2{margin:5px 0}.loginbox .field{margin:14px 0}.loginbox .btn{width:100%}.foot{text-align:center;color:#9aa5b5;font-size:11px;margin-top:20px}.actionbtn{border:0;border-radius:7px;padding:7px 9px;font-size:11px;font-weight:800;background:#f5e9c9;color:#76591f}.editbox{min-width:165px;display:grid;gap:5px}.editbox select,.editbox textarea{width:100%;padding:6px;border:1px solid #dce3ee;border-radius:7px;font:inherit;font-size:12px}.mobilebrand{display:none}.school-login-title{font-size:17px;font-weight:850;color:#9a7227;margin-bottom:10px}.mobile-school-name{display:none;text-align:center;font-weight:850;color:#9a7227;margin:-8px 0 16px}.school-header-name{font-size:13px;font-weight:850;color:#9a7227;letter-spacing:.5px;margin-bottom:3px}.admin-menu-wrap{position:relative}.menu-trigger{font-size:22px;line-height:1;min-width:36px;padding:5px 10px!important}.admin-menu{position:absolute;right:0;top:calc(100% + 8px);z-index:20;min-width:220px;background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 12px 30px #10182726}.admin-menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:8px;color:var(--ink);font-weight:700;font-size:13px}.admin-menu button:hover{background:#f5e9c9}
+body[data-theme="dark"]{--bg:#101827;--ink:#edf1f7;--muted:#aab5c5;--line:#344155;--navy:#090f19;--panel:#1d2d44;background:var(--bg);color:var(--ink)}
+body[data-theme="dark"] .card,body[data-theme="dark"] .userpill,body[data-theme="dark"] .loginbox,body[data-theme="dark"] .public-section,body[data-theme="dark"] .public-header,body[data-theme="dark"] .public-menu,body[data-theme="dark"] .admin-menu,body[data-theme="dark"] .tablewrap,body[data-theme="dark"] .weekly-report-detail{background:#1b2637;color:var(--ink);border-color:var(--line)}
+body[data-theme="dark"] .field input,body[data-theme="dark"] .field select,body[data-theme="dark"] .field textarea,body[data-theme="dark"] #weeklyRatingRows select{background:#111b2a;color:var(--ink);border-color:#45536a}
+body[data-theme="dark"] th{background:#253247;color:#c5cfdd}body[data-theme="dark"] td{border-color:var(--line)}body[data-theme="dark"] .public-mini{background:#202d40;border-color:var(--line)}body[data-theme="dark"] .public-section p,body[data-theme="dark"] .public-section li{color:#c1cad7}body[data-theme="dark"] .btn.ghost{background:#202d40;color:var(--ink);border-color:var(--line)}body[data-theme="dark"] .public-login{background:#302b20;color:#f5e9c9;border-color:#66532d}
 @media(max-width:850px){.shell{grid-template-columns:1fr}.sidebar{padding:13px 16px;flex-direction:row;align-items:center}.side-bottom{display:none}.main{padding:20px 15px}.loginpage{grid-template-columns:1fr}.loginintro{display:none}.loginright{min-height:100vh}.mobilebrand{display:flex;justify-content:center;margin-bottom:18px}.mobile-school-name{display:block}.topbar h1{font-size:22px}}
 @media(max-width:540px){.grid,.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.main{padding:16px 12px}.loginbox{padding:23px 19px}.topbar{align-items:flex-start;flex-direction:column}.userpill{max-width:100%;flex-wrap:wrap}}
+/* Public homepage */
+.public-page{min-height:100vh;background:var(--bg)}
+.public-header{position:sticky;top:0;z-index:50;background:#fffdf8;border-bottom:1px solid var(--line);padding:12px 5%;display:flex;align-items:center;justify-content:space-between}
+.public-header .brand strong{color:var(--ink)}.public-header .brand small{color:var(--gold-dark)}
+.public-menu-wrap{position:relative}.public-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,90vw);background:#fffdf8;border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:0 15px 35px #10182725}
+.public-menu button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:8px;color:var(--ink);font-weight:700}.public-menu button:hover{background:#f5e9c9;color:#76591f}
+.public-menu .menu-label{font-size:10px;color:var(--muted);font-weight:800;letter-spacing:1px;padding:12px 12px 5px}
+.public-hero{margin:25px auto 0;width:min(1100px,92%);padding:55px 35px;border-radius:22px;background:linear-gradient(135deg,#101827,#263b55);color:white}
+.public-hero h1{font-size:clamp(30px,5vw,48px);line-height:1.1;margin:12px 0}.public-hero p{max-width:650px;color:#d4dceb;font-size:16px}.public-hero .eyebrow{color:#e3bd63}
+.public-content{width:min(1100px,92%);margin:0 auto;padding:12px 0 45px}
+.public-section{scroll-margin-top:90px;background:white;border:1px solid var(--line);border-radius:16px;padding:23px;margin-top:20px}
+.public-section h2{margin:0 0 10px;font-size:21px}.public-section h3{font-size:15px;margin:17px 0 6px}.public-section p{color:#596579}.public-section li{margin:7px 0;color:#596579}
+.public-two-col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.public-mini{background:#fffdf8;border:1px solid var(--line);border-radius:12px;padding:15px}
+.committee-table{width:100%;min-width:650px}.committee-table th,.committee-table td{font-size:13px}
+.public-login{background:#f5e9c9;border:1px solid #ead7a8;border-radius:16px;padding:25px;margin-top:20px;scroll-margin-top:90px}
+.public-login h2{margin:0 0 7px}.public-login p{color:#76591f}
+.hostel-choice{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hostel-choice button{flex:1;min-width:120px}
+.public-footer{text-align:center;padding:22px;color:var(--muted);font-size:12px}
+#weeklyRatingRows select{min-width:82px;padding:7px;border:1px solid #dce3ee;border-radius:8px;background:white;color:var(--ink)}#weeklyRatingRows td:first-child{font-weight:750;white-space:nowrap}.weekly-report-detail{padding:12px 14px;border-top:1px solid var(--line);background:#fffdf8}.weekly-report-detail p{margin:5px 0;white-space:pre-wrap}.weekly-report-detail strong{color:var(--ink)}
+@media(max-width:600px){.public-header{padding:10px 4%}.public-hero{padding:35px 22px}.public-section{padding:18px}.public-two-col{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div id="loginView" class="loginpage">
+
+<!-- PUBLIC HOMEPAGE -->
+<div id="publicView" class="public-page">
+  <header class="public-header">
+    <div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
+    <div class="public-menu-wrap">
+      <button class="btn" id="publicMenuButton" type="button" aria-expanded="false" aria-controls="publicMenu">☰ Menu</button>
+      <nav id="publicMenu" class="public-menu hidden" aria-label="Main navigation">
+        <button type="button" data-public-scroll="publicHome">Home</button>
+        <button type="button" data-public-scroll="committeeInfo">About the Committee</button>
+        <button type="button" data-public-scroll="committeeStructure">Committee Structure</button>
+        <button type="button" data-public-scroll="committeeDuties">Responsibilities</button>
+        <button type="button" data-public-scroll="committeeMeetings">Meetings</button>
+        <button type="button" data-public-scroll="committeeRules">Rules &amp; Guidelines</button>
+        <button type="button" data-public-scroll="committeeRoster">Student Representatives</button>
+        <div class="menu-label">SELECT HOSTEL</div>
+        <button type="button" data-hostel="boys">Boys' Hostel</button>
+        <button type="button" data-hostel="girls">Girls' Hostel</button>
+        <div class="menu-label">MESS INFORMATION</div>
+        <button type="button" data-open-mess-menu>Weekly Mess Menu</button>
+        <div class="menu-label">ACCOUNT</div>
+        <button type="button" data-open-login>Login to MessTrack →</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="public-hero" id="publicHome">
+    <div class="eyebrow">Public School Hyderabad</div>
+    <h1>Hostel Food<br>Student Committee</h1>
+    <p>Working together to improve food quality, hygiene, cleanliness and the overall dining experience through student participation and constructive feedback.</p>
+    <button class="btn" type="button" data-public-scroll="committeeInfo">Explore the Committee ↓</button>
+  </section>
+
+  <main class="public-content">
+    <section class="public-section hidden" id="weeklyMessMenu" aria-labelledby="weeklyMessMenuTitle">
+      <div class="eyebrow">Weekly Schedule</div>
+      <div class="sectionhead"><h2 id="weeklyMessMenuTitle">Weekly Mess Menu</h2><button class="btn ghost" type="button" id="hideWeeklyMessMenu">Hide menu</button></div>
+      <p class="muted">Weekly meal schedule for the hostel.</p>
+      <div class="tablewrap"><table class="committee-table" style="min-width:700px">
+        <thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
+        <tbody>
+          <tr><td>Monday</td><td>Curry paratha and tea</td><td>Chicken korma</td><td>Daal and Pakola milk</td></tr>
+          <tr><td>Tuesday</td><td>Breads, omelette and tea</td><td>Chhola biryani, raita and fruits</td><td>Mix vegetable meal</td></tr>
+          <tr><td>Wednesday</td><td>Paratha, egg curry and tea</td><td>Fried fish, meal and daal curry</td><td>Potato biryani and Pakola milk</td></tr>
+          <tr><td>Thursday</td><td>Breads, jam, omelette and tea</td><td>White rice and pakora karahi</td><td>Broast, meal and daal curry</td></tr>
+          <tr><td>Friday</td><td>Potato curry, paratha and tea</td><td>Chicken biryani, raita</td><td>Mix vegetable and Pakola milk</td></tr>
+          <tr><td>Saturday</td><td>Breads, omelette and tea</td><td>Chicken korma and meal</td><td>White rice and daal curry</td></tr>
+          <tr><td>Sunday</td><td>Chhola curry, paratha and tea</td><td>Chicken biryani, sweet biryani, raita, and fruits (Royal lunch)</td><td>Meal, mix vegetable and egg</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+    <section class="public-section" id="committeeInfo">
+      <div class="eyebrow">Our Purpose</div><h2>About the Student Committee</h2>
+      <p>The Hostel Food Student Committee represents students and helps ensure that meals provided in the hostel meet acceptable standards of quality, taste, hygiene and cleanliness.</p>
+      <p>It provides a communication link between students and mess management. The committee collects concerns, reports problems and suggests practical improvements.</p>
+    </section>
+
+    <section class="public-section" id="committeeStructure">
+      <div class="eyebrow">Organization</div><h2>Committee Structure</h2>
+      <div class="public-two-col">
+        <div class="public-mini"><h3>President / Head</h3><p>Leads the committee, coordinates its activities and communicates with mess management.</p></div>
+        <div class="public-mini"><h3>Hygiene &amp; Inspection Members</h3><p>Observe kitchen and dining-area cleanliness and report hygiene concerns.</p></div>
+        <div class="public-mini"><h3>Student Representatives</h3><p>Represent students from their respective houses or hostel sections and communicate their feedback.</p></div>
+        <div class="public-mini"><h3>Mess Management</h3><p>Receives committee feedback and coordinates appropriate action on reported issues.</p></div>
+      </div>
+    </section>
+
+    <section class="public-section" id="committeeDuties">
+      <div class="eyebrow">What We Do</div><h2>Committee Responsibilities</h2>
+      <ul>
+        <li>Check the quality, taste and quantity of food served daily.</li>
+        <li>Monitor kitchen and dining-area hygiene and cleanliness.</li>
+        <li>Observe whether meals are served at the scheduled times.</li>
+        <li>Collect student complaints and communicate them respectfully.</li>
+        <li>Suggest improvements to the weekly menu.</li>
+        <li>Conduct regular inspections and report observations.</li>
+        <li>Discuss recurring problems with mess management.</li>
+      </ul>
+    </section>
+
+    <section class="public-section" id="committeeMeetings">
+      <div class="eyebrow">Coordination</div><h2>Meetings &amp; Inspections</h2>
+      <div class="public-two-col">
+        <div class="public-mini"><h3>Weekly Internal Meeting</h3><p>Committee members discuss student feedback, food quality, cleanliness and issues requiring attention.</p></div>
+        <div class="public-mini"><h3>Meeting with Mess Management</h3><p>The committee meets with hostel or mess management periodically to present concerns and discuss solutions.</p></div>
+      </div>
+      <p class="muted">The exact schedule for meetings with management can be announced by the school.</p>
+    </section>
+
+    <section class="public-section" id="committeeRules">
+      <div class="eyebrow">Our Standards</div><h2>Basic Rules &amp; Guidelines</h2>
+      <ul>
+        <li>Communicate respectfully with students, staff and management.</li>
+        <li>Keep written records of complaints and inspections.</li>
+        <li>Report problems promptly and follow up on unresolved issues.</li>
+        <li>Represent students fairly without discrimination.</li>
+        <li>Make suggestions constructively and focus on practical solutions.</li>
+      </ul>
+    </section>
+
+    <section class="public-section">
+      <div class="eyebrow">Suggested Improvements</div><h2>Ideas for a Better Mess System</h2>
+      <ul>
+        <li>Display a weekly meal menu where students can easily see it.</li>
+        <li>Provide a feedback box or online feedback form.</li>
+        <li>Maintain a complaint logbook and record actions taken.</li>
+        <li>Review recurring feedback to identify areas needing improvement.</li>
+      </ul>
+    </section>
+
+    <section class="public-section" id="committeeRoster">
+      <div class="eyebrow">Student Participation</div><h2>Student Representatives</h2>
+      <p>Select a hostel to view its committee representation.</p>
+      <div id="boysRoster" hidden>
+        <h3>Boys' Hostel Representatives</h3>
+        <div class="tablewrap"><table class="committee-table">
+          <thead><tr><th>House</th><th>Representative 1</th><th>Representative 2</th><th>Representative 3</th></tr></thead>
+          <tbody>
+            <tr><td>Rumi House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr>
+            <tr><td>Tipu House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr>
+            <tr><td>Ghazali House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr>
+            <tr><td>Sina House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr>
+            <tr><td>Latif House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <div id="girlsRoster" hidden>
+        <h3>Girls' Hostel Representatives</h3>
+        <div class="tablewrap"><table class="committee-table">
+          <thead><tr><th>House</th><th>Representative 1</th><th>Representative 2</th><th>Representative 3</th></tr></thead>
+          <tbody><tr><td>Aisha House</td><td>To be announced</td><td>To be announced</td><td>To be announced</td></tr></tbody>
+        </table></div>
+      </div>
+      <p class="muted">Representative names will be published after they are officially confirmed.</p>
+    </section>
+
+    <section class="public-login" id="publicLogin">
+      <div class="eyebrow">Authorized Access</div><h2>Are you a MessTrack user?</h2>
+      <p>House Captains and authorized school staff can sign in to submit, review and monitor mess feedback.</p>
+      <button class="btn" type="button" data-open-login>Login to MessTrack →</button>
+    </section>
+  </main>
+  <footer class="public-footer">Made with ❤️ by <strong>Jullious Daya</strong> | Web Developer<br>Public School Hyderabad · MessTrack</footer>
+</div>
+
+<!-- EXISTING LOGIN PORTAL -->
+<div id="loginView" class="loginpage hidden">
   <section class="loginintro">
     <div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>School Mess Review Management</small></div></div>
     <p style="font-size:18px;font-weight:800;letter-spacing:.4px;color:#e3bd63;margin:24px 0 0">Public School Hyderabad</p>
@@ -39,15 +209,18 @@
         <div class="field"><label for="userCode">USER ID</label><input id="userCode" autocomplete="username" required placeholder="e.g. HC001"></div>
         <div class="field"><label for="password">PASSWORD</label><input id="password" type="password" autocomplete="current-password" required></div>
         <button class="btn" id="loginButton">Sign in securely →</button>
-      </form><div class="foot">Authorized school personnel only · Created by Jullious</div>
+      </form>
+      <button class="btn ghost" id="backToHomepage" type="button" style="width:100%;margin-top:12px">← Back to homepage</button>
+      <div class="foot">Authorized school personnel only · Created by Jullious</div>
     </div>
   </div></section>
 </div>
 
+<!-- EXISTING AUTHENTICATED APPLICATION -->
 <div id="appView" class="shell hidden">
   <aside class="sidebar"><div class="brand"><div class="logo">🍽</div><div><strong>MessTrack</strong><small>Management portal</small></div></div><div class="side-bottom">Public School Hyderabad<br>Secure review workspace</div></aside>
   <main class="main">
-    <header class="topbar"><div><div class="school-header-name">Public School Hyderabad</div><div class="eyebrow" id="roleLabel">MESS TRACK</div><h1 id="welcomeTitle">Dashboard</h1></div><div class="userpill"><div class="avatar" id="avatar">U</div><span id="userLabel">User</span><div id="adminMenuWrap" class="admin-menu-wrap hidden"><button class="btn ghost menu-trigger" id="adminMenuButton" type="button" aria-label="Admin menu" aria-expanded="false">⋮</button><div id="adminMenu" class="admin-menu hidden"><button type="button" data-admin-view="captains">Manage House Captain</button><button type="button" data-admin-view="manager">Manage Mess Manager</button></div></div><button class="btn ghost" id="logoutButton" style="padding:7px 10px">Log out</button></div></header>
+    <header class="topbar"><div><div class="school-header-name">Public School Hyderabad</div><div class="eyebrow" id="roleLabel">MESS TRACK</div><h1 id="welcomeTitle">Dashboard</h1></div><div class="userpill"><div class="avatar" id="avatar">U</div><span id="userLabel">User</span><div id="adminMenuWrap" class="admin-menu-wrap hidden"><button class="btn ghost menu-trigger" id="adminMenuButton" type="button" aria-label="Admin menu" aria-expanded="false">⋮</button><div id="adminMenu" class="admin-menu hidden"><button type="button" data-admin-view="captains">Manage House Captain</button><button type="button" data-admin-view="manager">Manage Mess Manager</button><button type="button" data-admin-view="principal">Manage Principal</button><button type="button" data-admin-view="halladmin">Manage Admin Hall</button></div></div><label class="muted" for="themeSelect" style="display:flex;align-items:center;gap:5px">Theme <select id="themeSelect" aria-label="Theme" style="padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label><button class="btn ghost" id="logoutButton" style="padding:7px 10px">Log out</button></div></header>
     <div id="appMessage"></div>
 
     <section id="captainPanel" class="hidden">
@@ -66,6 +239,34 @@
         </form>
       </div>
       <div class="card"><div class="sectionhead"><div><h2>Your house's recent reviews</h2><div class="muted">A reopened review can be corrected here.</div></div><button class="btn secondary" id="refreshCaptain">Refresh</button></div><div id="captainReviews" class="tablewrap"></div></div>
+      <div class="card" id="weeklyFeedbackFormCard">
+        <div class="sectionhead"><div><h2>Hostel Weekly Menu Feedback Proforma</h2><div class="muted">Complete one weekly report for your assigned house. Week starts on Monday and ends on Sunday.</div></div></div>
+        <div class="notice">This is a separate weekly report; it does not replace daily reviews. Submit one report per house per week.</div>
+        <form id="weeklyFeedbackForm" class="formgrid">
+          <div class="field"><label for="weeklyHouseName">HOSTEL / HOUSE</label><input id="weeklyHouseName" readonly></div>
+          <div class="field"><label for="weeklyStart">WEEK STARTING (MONDAY)</label><input type="date" id="weeklyStart" required></div>
+          <div class="field"><label for="weeklyRoomStudent">ROOM / STUDENT NAME (OPTIONAL)</label><input id="weeklyRoomStudent" maxlength="150" placeholder="Room number or student name"></div>
+          <div class="field"><label>WEEK ENDING</label><input id="weeklyEndDisplay" readonly placeholder="Calculated automatically"></div>
+          <div class="field full"><label>1. MEAL RATINGS (1 = POOR, 5 = EXCELLENT)</label>
+            <div class="tablewrap"><table><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody id="weeklyRatingRows"></tbody></table></div>
+          </div>
+          <div class="field"><label for="weeklyTaste">2. TASTE</label><select id="weeklyTaste" required><option value="">Choose</option><option>Poor</option><option>Fair</option><option>Good</option><option>Very Good</option><option>Excellent</option></select></div>
+          <div class="field"><label for="weeklyQuantity">QUANTITY</label><select id="weeklyQuantity" required><option value="">Choose</option><option>Insufficient</option><option>Adequate</option><option>More than enough</option></select></div>
+          <div class="field"><label for="weeklyFreshness">FRESHNESS</label><select id="weeklyFreshness" required><option value="">Choose</option><option>Poor</option><option>Average</option><option>Good</option><option>Excellent</option></select></div>
+          <div class="field"><label for="weeklyVariety">3. WAS THE MENU VARIED ENOUGH?</label><select id="weeklyVariety" required><option value="">Choose</option><option>Yes</option><option>No</option><option>Somewhat</option></select></div>
+          <div class="field full"><label for="weeklyVarietySuggestions">IF NO / SOMEWHAT, SUGGESTIONS</label><textarea id="weeklyVarietySuggestions" maxlength="2000"></textarea></div>
+          <div class="field"><label for="weeklyMostLiked">4. MOST LIKED MEAL OF THE WEEK</label><input id="weeklyMostLiked" maxlength="250"></div>
+          <div class="field"><label for="weeklyLeastLiked">5. LEAST LIKED MEAL OF THE WEEK</label><input id="weeklyLeastLiked" maxlength="250"></div>
+          <div class="field full"><label for="weeklyNextSuggestions">6. SUGGESTIONS FOR NEXT WEEK</label><textarea id="weeklyNextSuggestions" maxlength="3000"></textarea></div>
+          <div class="field full"><label for="weeklyComments">7. ADDITIONAL COMMENTS</label><textarea id="weeklyComments" maxlength="3000"></textarea></div>
+          <div class="field"><label for="weeklyOverall">8. OVERALL WEEKLY RATING</label><select id="weeklyOverall" required><option value="">Choose rating</option><option value="1">1 — Poor</option><option value="2">2 — Fair</option><option value="3">3 — Good</option><option value="4">4 — Very Good</option><option value="5">5 — Excellent</option></select></div>
+          <div class="field"><label for="weeklyCommitteeName">COMMITTEE MEMBER NAME (TYPED SIGNATURE)</label><input id="weeklyCommitteeName" maxlength="150" required></div>
+          <div class="field full"><label for="weeklyHouseMasterName">HOUSE MASTER NAME (REVIEW / SIGNATURE)</label><input id="weeklyHouseMasterName" maxlength="150" placeholder="Enter name after review"></div>
+          <div class="field full"><button class="btn" id="submitWeeklyFeedback">Submit weekly report</button></div>
+        </form>
+        <div id="weeklyCaptainMessage"></div>
+      </div>
+      <div class="card"><div class="sectionhead"><div><h2>Your house's weekly reports</h2><div class="muted">Previously submitted weekly feedback.</div></div><button class="btn secondary" id="refreshCaptainWeekly" type="button">Refresh</button></div><div id="captainWeeklyReports" class="tablewrap"><div class="empty">Loading weekly reports…</div></div></div>
     </section>
 
     <section id="managementPanel" class="hidden">
@@ -75,6 +276,7 @@
         <div class="card"><div class="statlabel">Review records loaded</div><div class="stat" id="reviewCount">—</div><div class="statnote">Based on your access policies</div></div>
       </div>
       <div class="card"><div class="sectionhead"><div><h2>All house reviews</h2><div class="muted">Data visibility is controlled by Supabase policies.</div></div><button class="btn secondary" id="refreshManagement">Refresh</button></div><div id="managementReviews" class="tablewrap"></div></div>
+      <div class="card" id="weeklyManagementCard"><div class="sectionhead"><div><h2>Hostel Weekly Menu Feedback</h2><div class="muted">Weekly reports submitted by House Captains across all houses.</div></div><button class="btn secondary" id="refreshManagementWeekly" type="button">Refresh weekly reports</button></div><div id="managementWeeklyReports" class="tablewrap"><div class="empty">Loading weekly reports…</div></div></div>
 
       <div class="card">
         <div class="sectionhead"><div><h2>Monthly review summary</h2><div class="muted">Saved monthly results for all six houses and the overall school summary.</div></div></div>
@@ -121,19 +323,44 @@
           <div class="notice">Enter the new manager's details. The previous manager's login will be disabled after successful replacement.</div>
           <form id="replaceManagerForm" class="formgrid">
             <div class="field"><label for="newManagerName">NEW MANAGER NAME</label><input id="newManagerName" maxlength="100" required></div>
-            <div class="field"><label for="newManagerCode">NEW USER ID</label><input id="newManagerCode" maxlength="40" required placeholder="e.g. MM002"></div>
+            <div class="field"><label for="newManagerCode">NEW USER ID</label><input id="newManagerCode" maxlength="40" required></div>
             <div class="field"><label for="newManagerEmail">EMAIL ADDRESS</label><input id="newManagerEmail" type="email" maxlength="254" required></div>
             <div class="field"><label for="newManagerPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newManagerPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
             <div class="field full"><button class="btn" id="replaceManagerButton">Replace Mess Manager</button></div>
           </form>
         </div>
       </section>
+      <section id="principalAdminSection" class="card hidden">
+        <div class="sectionhead"><div><h2>Manage Principal</h2><div class="muted">Super Admin only. Replace the active Principal whenever school leadership changes.</div></div><button class="btn secondary" id="refreshPrincipal" type="button">Refresh</button></div>
+        <div id="principalAdminMessage"></div><div id="principalList" class="tablewrap"><div class="empty">Loading Principal…</div></div>
+        <div class="section"><h2 style="font-size:16px;margin:0 0 12px">Replace Principal</h2>
+          <div class="notice">A new account is created and verified first. After successful creation, the previous Principal account is disabled. Historical reports remain unchanged.</div>
+          <form id="replacePrincipalForm" class="formgrid">
+            <div class="field"><label for="newPrincipalName">NEW PRINCIPAL NAME</label><input id="newPrincipalName" maxlength="100" required></div>
+            <div class="field"><label for="newPrincipalCode">NEW USER ID</label><input id="newPrincipalCode" maxlength="40" required placeholder="e.g. PR002"></div>
+            <div class="field"><label for="newPrincipalEmail">EMAIL ADDRESS</label><input id="newPrincipalEmail" type="email" maxlength="254" required></div>
+            <div class="field"><label for="newPrincipalPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newPrincipalPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="field full"><button class="btn" id="replacePrincipalButton">Replace Principal</button></div>
+          </form>
+        </div>
+      </section>
+      <section id="hallAdminAdminSection" class="card hidden">
+        <div class="sectionhead"><div><h2>Manage Admin Hall</h2><div class="muted">Super Admin only. Replace the active Admin Hall whenever the assignment changes.</div></div><button class="btn secondary" id="refreshHallAdmin" type="button">Refresh</button></div>
+        <div id="hallAdminAdminMessage"></div><div id="hallAdminList" class="tablewrap"><div class="empty">Loading Admin Hall…</div></div>
+        <div class="section"><h2 style="font-size:16px;margin:0 0 12px">Replace Admin Hall</h2>
+          <div class="notice">A new account is created and verified first. After successful creation, the previous Admin Hall account is disabled. Historical reports remain unchanged.</div>
+          <form id="replaceHallAdminForm" class="formgrid">
+            <div class="field"><label for="newHallAdminName">NEW HALL ADMIN NAME</label><input id="newHallAdminName" maxlength="100" required></div>
+            <div class="field"><label for="newHallAdminCode">NEW USER ID</label><input id="newHallAdminCode" maxlength="40" required placeholder="e.g. HA002"></div>
+            <div class="field"><label for="newHallAdminEmail">EMAIL ADDRESS</label><input id="newHallAdminEmail" type="email" maxlength="254" required></div>
+            <div class="field"><label for="newHallAdminPassword">TEMPORARY PASSWORD (AT LEAST 8 CHARACTERS)</label><input id="newHallAdminPassword" type="password" minlength="8" maxlength="128" autocomplete="new-password" required></div>
+            <div class="field full"><button class="btn" id="replaceHallAdminButton">Replace Admin Hall</button></div>
+          </form>
+        </div>
+      </section>
     </section>
   </main>
-  <!-- Your website content -->
-  <footer>
-    <p>Made with ❤️ by <strong>Jullious Daya</strong> | Web Developer</p>
-  </footer>
+  <footer style="grid-column:1/-1;text-align:center;padding:18px;color:#8b95a5;font-size:12px">Made with ❤️ by <strong>Jullious Daya</strong> | Web Developer</footer>
 </div>
 
 <script>
@@ -143,8 +370,27 @@
   const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_EhY3fBCfEvdw97xrAR3eug_l5Eyf7PB";
   const LOGIN_FUNCTION = `${SUPABASE_URL}/functions/v1/user-login`;
   const ACCOUNT_FUNCTION = `${SUPABASE_URL}/functions/v1/manage-house-captain`;
+  const OFFICE_ACCOUNT_FUNCTION = `${SUPABASE_URL}/functions/v1/manage-office-accounts`;
   const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
   let profile = null;
+  const managementRoles = ["super_admin","mess_manager","principal","admin_hall"];
+  function hasPermission(permission){
+    if(!profile)return false;
+    if(profile.role==="super_admin")return true;
+    if(["mess_manager","principal","admin_hall"].includes(profile.role)){
+      if(permission==="view_reports")return true;
+      if(permission==="edit_weekly"||permission==="delete_weekly"||permission==="delete_daily"||permission==="edit_daily")return profile.role==="mess_manager";
+      if(permission==="manage_accounts")return false;
+    }
+    const perms=profile.permissions||{};
+    return Array.isArray(perms)?perms.includes(permission):perms[permission]===true;
+  }
+  function applyTheme(value){
+    const chosen=value||"system";
+    const dark=chosen==="dark"||(chosen==="system"&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+    document.body.dataset.theme=dark?"dark":"light";
+    if($("themeSelect"))$("themeSelect").value=chosen;
+  }
 
   const $ = id => document.getElementById(id);
   const houseNames = {H1:"Rumi House",H2:"Tipu House",H3:"Ghazali House",H4:"Sina House",H5:"Latif House",H6:"Ayesha House"};
@@ -154,6 +400,18 @@
   const clearMessage = id => { $(id).innerHTML = ""; };
   const today = new Date();
   const localDate = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
+  const weekDays = ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+  function datePlusDays(dateString,days){const d=new Date(`${dateString}T12:00:00`);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+  function mondayOf(dateString){const d=new Date(`${dateString}T12:00:00`),day=d.getDay();d.setDate(d.getDate()+(day===0?-6:1-day));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;}
+  function buildWeeklyRatingRows(){
+    $("weeklyRatingRows").innerHTML=weekDays.map((day,i)=>`<tr><td>${day}</td>${["breakfast","lunch","dinner"].map(meal=>`<td><select id="weekly-${meal}-${i}" aria-label="${day} ${meal}" required><option value="">Rate</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></td>`).join("")}</tr>`).join("");
+  }
+  function updateWeeklyEnd(){const start=$("weeklyStart").value;$("weeklyEndDisplay").value=start?datePlusDays(start,6):"";}
+
+  const savedTheme=localStorage.getItem("messtrack-theme")||"system";
+  applyTheme(savedTheme);
+  $("themeSelect")?.addEventListener("change",()=>{localStorage.setItem("messtrack-theme",$("themeSelect").value);applyTheme($("themeSelect").value);});
+  if(window.matchMedia)window.matchMedia("(prefers-color-scheme: dark)").addEventListener?.("change",()=>{if((localStorage.getItem("messtrack-theme")||"system")==="system")applyTheme("system");});
 
   async function signInWithUserCode(user_code,password) {
     const response = await fetch(LOGIN_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${SUPABASE_PUBLISHABLE_KEY}`},body:JSON.stringify({user_code:user_code.trim().toUpperCase(),password})});
@@ -162,6 +420,11 @@
     if (!data.access_token || !data.refresh_token || !data.profile) throw new Error("Login service response is incomplete. Check the user-login Edge Function.");
     const {error} = await sb.auth.setSession({access_token:data.access_token,refresh_token:data.refresh_token});
     if (error) throw error;
+    const {data:{user}} = await sb.auth.getUser();
+    if(user){
+      const {data:fullProfile,error:profileError}=await sb.from("profiles").select("id,user_code,display_name,role,house_code,permissions").eq("id",user.id).maybeSingle();
+      if(!profileError&&fullProfile)return fullProfile;
+    }
     return data.profile;
   }
 
@@ -175,15 +438,35 @@
   }
 
   function showLogin() {
-    $("loginView").classList.remove("hidden"); $("appView").classList.add("hidden");
-    $("captainAdminSection").classList.add("hidden"); $("managerAdminSection").classList.add("hidden");
-    $("adminMenuWrap").classList.add("hidden"); $("adminMenu").classList.add("hidden");
+    $("publicView").classList.remove("hidden");
+    $("loginView").classList.add("hidden");
+    $("appView").classList.add("hidden");
+    $("captainAdminSection").classList.add("hidden");
+    $("managerAdminSection").classList.add("hidden");
+    $("principalAdminSection").classList.add("hidden");
+    $("hallAdminAdminSection").classList.add("hidden");
+    $("adminMenuWrap").classList.add("hidden");
+    $("adminMenu").classList.add("hidden");
+    $("publicMenu").classList.add("hidden");
+    $("publicMenuButton").setAttribute("aria-expanded","false");
     profile = null;
+    window.scrollTo({top:0,behavior:"auto"});
+  }
+
+  function openLogin() {
+    $("publicView").classList.add("hidden");
+    $("appView").classList.add("hidden");
+    $("loginView").classList.remove("hidden");
+    $("loginMessage").innerHTML = "";
+    window.scrollTo({top:0,behavior:"auto"});
+    $("userCode").focus();
   }
 
   function showApp(p) {
     profile = p;
-    $("loginView").classList.add("hidden"); $("appView").classList.remove("hidden");
+    $("publicView").classList.add("hidden");
+    $("loginView").classList.add("hidden");
+    $("appView").classList.remove("hidden");
     const display = p.display_name || p.user_code || "User";
     $("userLabel").textContent = display; $("avatar").textContent = display.slice(0,1).toUpperCase();
     $("welcomeTitle").textContent = `Welcome, ${display}`; $("roleLabel").textContent = nice(p.role);
@@ -192,8 +475,10 @@
       $("captainPanel").classList.remove("hidden"); $("managementPanel").classList.add("hidden");
       $("captainHouse").textContent = houseNames[p.house_code] || p.house_code || "Unassigned";
       $("captainCode").textContent = p.user_code || "—"; $("mealDate").value = localDate;
-      loadCaptainReviews();
-    } else if (p.role === "mess_manager" || p.role === "super_admin") {
+      $("weeklyHouseName").value = houseNames[p.house_code] || p.house_code || "";
+      $("weeklyStart").value = mondayOf(localDate); updateWeeklyEnd();
+      loadCaptainReviews(); loadCaptainWeeklyReports();
+    } else if (managementRoles.includes(p.role) || (p.role === "additional_admin" && hasPermission("view_reports"))) {
       $("managementPanel").classList.remove("hidden"); $("captainPanel").classList.add("hidden");
       $("managementRole").textContent = nice(p.role);
       const isAdmin = p.role === "super_admin";
@@ -203,12 +488,15 @@
       $("adminMenu").classList.add("hidden");
       $("adminMenuButton").setAttribute("aria-expanded","false");
       $("summaryMonth").value = localDate.slice(0,7);
+      $("reviewDeletionCard").classList.toggle("hidden",!hasPermission("delete_daily"));
+      $("weeklyManagementCard").classList.remove("hidden");
       loadManagementReviews();
-      loadMonthlySummary();
+      loadMonthlySummary(); loadManagementWeeklyReports();
     } else {
       $("captainPanel").classList.add("hidden"); $("managementPanel").classList.add("hidden");
       showMessage("appMessage","Your account has an unrecognized role. Please contact the Super Admin.");
     }
+    window.scrollTo({top:0,behavior:"auto"});
   }
 
   async function loadCaptainReviews() {
@@ -233,7 +521,7 @@
     const body = rows.map(r => {
       const status = r.is_reopened ? '<span class="tag warn">Reopened</span>' : '<span class="tag good">Submitted</span>';
       let action = managerView
-        ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${r.is_reopened ? '<span class="muted">Awaiting correction</span>' : `<button class="actionbtn" data-reopen="${escapeHtml(r.id)}">Reopen</button>`}<button class="actionbtn" style="background:#fff0f1;color:#a92f3e" data-delete-review="${escapeHtml(r.id)}">Delete</button></div>`
+        ? (hasPermission("edit_daily")||hasPermission("delete_daily") ? `<div style="display:flex;gap:6px;flex-wrap:wrap">${hasPermission("edit_daily")?(r.is_reopened ? '<span class="muted">Awaiting correction</span>' : `<button class="actionbtn" data-reopen="${escapeHtml(r.id)}">Reopen</button>`):""}${hasPermission("delete_daily")?`<button class="actionbtn" style="background:#fff0f1;color:#a92f3e" data-delete-review="${escapeHtml(r.id)}">Delete</button>`:""}</div>` : '<span class="muted">View only</span>')
         : (r.is_reopened ? `<div class="editbox"><select id="rating-${escapeHtml(r.id)}"><option value="5" ${Number(r.rating)===5?"selected":""}>5 — Excellent</option><option value="4" ${Number(r.rating)===4?"selected":""}>4 — Very good</option><option value="3" ${Number(r.rating)===3?"selected":""}>3 — Good</option><option value="2" ${Number(r.rating)===2?"selected":""}>2 — Needs improvement</option><option value="1" ${Number(r.rating)===1?"selected":""}>1 — Poor</option></select><textarea id="feedback-${escapeHtml(r.id)}" maxlength="2000">${escapeHtml(r.feedback || "")}</textarea><button class="actionbtn" data-correct="${escapeHtml(r.id)}">Save correction</button></div>` : '<span class="muted">—</span>');
       return `<tr>${managerView?`<td>${escapeHtml(houseNames[r.house_code] || r.house_code)}</td>`:""}<td>${escapeHtml(r.meal_date)}</td><td>${escapeHtml(nice(r.meal_type))}</td><td><span class="tag">${escapeHtml(r.rating)} / 5</span></td><td>${escapeHtml(r.feedback || "—")}</td><td>${status}</td><td>${action}</td></tr>`;
     }).join("");
@@ -246,7 +534,7 @@
       else { showMessage("appMessage","Review reopened. The House Captain can now correct it.","success"); await loadManagementReviews(); }
     }));
     $(target).querySelectorAll("[data-delete-review]").forEach(btn => btn.addEventListener("click",async()=>{
-      if (!["super_admin","mess_manager"].includes(profile?.role)) return;
+      if (!hasPermission("delete_daily")) return;
       const id=btn.dataset.deleteReview;
       if(!confirm("Permanently delete this daily review? This cannot be undone."))return;
       btn.disabled=true;btn.textContent="Deleting…";
@@ -261,6 +549,50 @@
       if(error){showMessage("appMessage",`Correction not saved: ${error.message}`);btn.disabled=false;btn.textContent="Save correction";}
       else{showMessage("appMessage","Correction saved successfully.","success");await loadCaptainReviews();}
     }));
+  }
+
+  function renderWeeklyReports(target,rows,management=false){
+    if(!rows.length){$(target).innerHTML='<div class="empty">No weekly reports submitted yet.</div>';return;}
+    const html=rows.map(r=>{
+      const ratings=r.daily_ratings||{};
+      const dayRows=weekDays.map((day,i)=>`<tr><td>${day}</td>${["breakfast","lunch","dinner"].map(meal=>`<td>${escapeHtml(ratings[day]?.[meal]??"—")} / 5</td>`).join("")}</tr>`).join("");
+      const house=houseNames[r.house_code]||r.house_code;
+      const weeklyActions=management&& (hasPermission("edit_weekly")||hasPermission("delete_weekly")) ? `<div style="display:flex;gap:8px;margin-top:10px">${hasPermission("edit_weekly")?`<button class="actionbtn" data-week-edit="${escapeHtml(r.id)}">Edit report</button>`:""}${hasPermission("delete_weekly")?`<button class="actionbtn" style="background:#fff0f1;color:#a92f3e" data-week-delete="${escapeHtml(r.id)}">Delete report</button>`:""}</div>` : "";
+      return `<div class="weekly-report-detail"><p><strong>${escapeHtml(house)} · ${escapeHtml(r.week_start)} to ${escapeHtml(r.week_end)}</strong>${management?` · ${escapeHtml(r.room_student_name||"No room/student name")}`:""}</p><p><strong>Overall:</strong> ${escapeHtml(r.overall_rating)} / 5 · <strong>Taste:</strong> ${escapeHtml(r.taste)} · <strong>Quantity:</strong> ${escapeHtml(r.quantity)} · <strong>Freshness:</strong> ${escapeHtml(r.freshness)}</p><p><strong>Menu variety:</strong> ${escapeHtml(r.menu_variety)}${r.variety_suggestions?` — ${escapeHtml(r.variety_suggestions)}`:""}</p><p><strong>Most liked:</strong> ${escapeHtml(r.most_liked_meal||"—")} · <strong>Least liked:</strong> ${escapeHtml(r.least_liked_meal||"—")}</p><p><strong>Next week:</strong> ${escapeHtml(r.next_week_suggestions||"—")}</p><p><strong>Comments:</strong> ${escapeHtml(r.additional_comments||"—")}</p><p><strong>Committee member:</strong> ${escapeHtml(r.committee_member_name)} · <strong>House Master:</strong> ${escapeHtml(r.house_master_name||"Pending")}</p><details><summary>View daily meal ratings</summary><div class="tablewrap" style="margin-top:8px"><table><thead><tr><th>Day</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${dayRows}</tbody></table></div></details>${weeklyActions}</div>`;
+    }).join("");
+    $(target).innerHTML=html;
+    $(target).querySelectorAll("[data-week-delete]").forEach(btn=>btn.addEventListener("click",async()=>{
+      if(!hasPermission("delete_weekly")||!confirm("Permanently delete this weekly feedback report?"))return;
+      btn.disabled=true;btn.textContent="Deleting…";
+      const {error}=await sb.from("weekly_feedback").delete().eq("id",btn.dataset.weekDelete).select("id").maybeSingle();
+      if(error){showMessage("appMessage",`Could not delete weekly report: ${error.message}`);btn.disabled=false;btn.textContent="Delete report";}
+      else{showMessage("appMessage","Weekly report deleted.","success");await loadManagementWeeklyReports();}
+    }));
+    $(target).querySelectorAll("[data-week-edit]").forEach(btn=>btn.addEventListener("click",async()=>{
+      if(!hasPermission("edit_weekly"))return;
+      const id=btn.dataset.weekEdit;
+      const {data,error}=await sb.from("weekly_feedback").select("house_master_name,variety_suggestions,most_liked_meal,least_liked_meal,next_week_suggestions,additional_comments").eq("id",id).maybeSingle();
+      if(error||!data){showMessage("appMessage",`Could not load report for editing: ${error?.message||"Not found"}`);return;}
+      const houseMaster=prompt("House Master name:",data.house_master_name||"");if(houseMaster===null)return;
+      const suggestions=prompt("Suggestions for next week:",data.next_week_suggestions||"");if(suggestions===null)return;
+      const comments=prompt("Additional comments:",data.additional_comments||"");if(comments===null)return;
+      const {error:updateError}=await sb.from("weekly_feedback").update({house_master_name:houseMaster.trim()||null,next_week_suggestions:suggestions.trim()||null,additional_comments:comments.trim()||null}).eq("id",id);
+      if(updateError)showMessage("appMessage",`Could not update report: ${updateError.message}`);else{showMessage("appMessage","Weekly report updated.","success");await loadManagementWeeklyReports();}
+    }));
+  }
+  async function loadCaptainWeeklyReports(){
+    if(profile?.role!=="house_captain")return;
+    $("captainWeeklyReports").innerHTML='<div class="empty">Loading weekly reports…</div>';
+    const {data,error}=await sb.from("weekly_feedback").select("id,house_code,week_start,week_end,room_student_name,daily_ratings,taste,quantity,freshness,menu_variety,variety_suggestions,most_liked_meal,least_liked_meal,next_week_suggestions,additional_comments,overall_rating,committee_member_name,house_master_name,created_at").eq("house_code",profile.house_code).order("week_start",{ascending:false}).limit(30);
+    if(error){$("captainWeeklyReports").innerHTML=`<div class="empty">${escapeHtml(error.message)}. Check that the weekly_feedback table and its RLS policies have been created.</div>`;return;}
+    renderWeeklyReports("captainWeeklyReports",data||[],false);
+  }
+  async function loadManagementWeeklyReports(){
+    if(!profile||!managementRoles.includes(profile.role)&&!(profile.role==="additional_admin"&&hasPermission("view_reports")))return;
+    $("managementWeeklyReports").innerHTML='<div class="empty">Loading weekly reports…</div>';
+    const {data,error}=await sb.from("weekly_feedback").select("id,house_code,week_start,week_end,room_student_name,daily_ratings,taste,quantity,freshness,menu_variety,variety_suggestions,most_liked_meal,least_liked_meal,next_week_suggestions,additional_comments,overall_rating,committee_member_name,house_master_name,created_at").order("week_start",{ascending:false}).limit(200);
+    if(error){$("managementWeeklyReports").innerHTML=`<div class="empty">${escapeHtml(error.message)}. Check that the weekly_feedback table and its RLS policies have been created.</div>`;return;}
+    renderWeeklyReports("managementWeeklyReports",data||[],true);
   }
 
   async function loadHouseCaptains() {
@@ -281,153 +613,188 @@
     } catch(e){$("managerList").innerHTML='<div class="empty">Could not load Mess Manager.</div>';showMessage("managerAdminMessage",e.message);}
   }
 
+  async function callOfficeAccountFunction(payload) {
+    const {data:{session},error}=await sb.auth.getSession();
+    if(error||!session?.access_token)throw new Error("Your session has expired. Please sign in again.");
+    const response=await fetch(OFFICE_ACCOUNT_FUNCTION,{method:"POST",headers:{"Content-Type":"application/json","apikey":SUPABASE_PUBLISHABLE_KEY,"Authorization":`Bearer ${session.access_token}`},body:JSON.stringify(payload)});
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok)throw new Error(data.error||`Office account service returned ${response.status}.`);
+    return data;
+  }
+  async function loadOfficeAccount(role,target,messageTarget) {
+    if(profile?.role!=="super_admin")return;
+    $(target).innerHTML='<div class="empty">Loading account…</div>';clearMessage(messageTarget);
+    try{const data=await callOfficeAccountFunction({action:"list",role}),a=data.account;
+      $(target).innerHTML=a?`<table><thead><tr><th>Position</th><th>Name</th><th>User ID</th><th>Status</th></tr></thead><tbody><tr><td>${role==="principal"?"Principal":"Admin Hall"}</td><td>${escapeHtml(a.display_name||"—")}</td><td>${escapeHtml(a.user_code||"—")}</td><td><span class="tag good">Active</span></td></tr></tbody></table>`:'<div class="empty">No active account assigned to this position.</div>';
+    }catch(e){$(target).innerHTML='<div class="empty">Could not load account.</div>';showMessage(messageTarget,e.message);}
+  }
+  async function replaceOfficeAccount(role,formId,ids,buttonId,messageTarget,loadFn) {
+    clearMessage(messageTarget);if(profile?.role!=="super_admin"){showMessage(messageTarget,"Only the Super Admin can replace this account.");return;}
+    const payload={action:"replace",role,display_name:$(ids.name).value.trim(),user_code:$(ids.code).value.trim().toUpperCase(),email:$(ids.email).value.trim(),password:$(ids.password).value};
+    const label=role==="principal"?"Principal":"Admin Hall";
+    if(!confirm(`Replace the current ${label}? The previous login will be disabled and historical reports will remain.`))return;
+    const btn=$(buttonId),original=btn.textContent;btn.disabled=true;btn.textContent="Replacing…";
+    try{const result=await callOfficeAccountFunction(payload);showMessage(messageTarget,result.message||`${label} replaced successfully.`,"success");$(formId).reset();await loadFn();}
+    catch(e){showMessage(messageTarget,e.message||`Could not replace ${label}.`);}
+    finally{btn.disabled=false;btn.textContent=original;}
+  }
+  async function loadPrincipal(){return loadOfficeAccount("principal","principalList","principalAdminMessage");}
+  async function loadHallAdmin(){return loadOfficeAccount("admin_hall","hallAdminList","hallAdminAdminMessage");}
+
   async function loadMonthlySummary() {
-    if (!profile || !["mess_manager", "super_admin"].includes(profile.role)) return;
+    if (!profile || !managementRoles.includes(profile.role) && !(profile.role === "additional_admin" && hasPermission("view_reports"))) return;
     const month = $("summaryMonth").value;
     if (!/^\d{4}-\d{2}$/.test(month)) {
       $("monthlySummary").innerHTML = '<div class="empty">Select a valid month.</div>';
       return;
     }
-
     const monthStart = `${month}-01`;
     $("monthlySummary").innerHTML = '<div class="empty">Loading saved monthly summaries…</div>';
     $("summaryMessage").textContent = "Reading the saved monthly summaries. Archived daily reviews are not needed.";
-
-    const { data, error } = await sb
-      .from("monthly_summaries")
+    const { data, error } = await sb.from("monthly_summaries")
       .select("house_code,month_start,total_reviews,average_rating,breakfast_count,breakfast_average,lunch_count,lunch_average,dinner_count,dinner_average,manager_summary")
-      .eq("month_start", monthStart)
-      .in("house_code", ["H1", "H2", "H3", "H4", "H5", "H6", "ALL"]);
-
+      .eq("month_start", monthStart).in("house_code", ["H1", "H2", "H3", "H4", "H5", "H6", "ALL"]);
     if (error) {
       $("monthlySummary").innerHTML = `<div class="empty">${escapeHtml(error.message)}</div>`;
-      $("summaryMessage").textContent = "Could not load saved monthly summaries.";
-      return;
+      $("summaryMessage").textContent = "Could not load saved monthly summaries."; return;
     }
-
     const rows = data || [];
     if (!rows.length) {
       $("monthlySummary").innerHTML = '<div class="empty">No saved summary exists for this month yet. The monthly summary must be generated before the daily reviews are archived.</div>';
-      $("summaryMessage").textContent = `${month}: no saved monthly report was found.`;
-      return;
+      $("summaryMessage").textContent = `${month}: no saved monthly report was found.`; return;
     }
-
     const byHouse = Object.fromEntries(rows.map(row => [row.house_code, row]));
     const formatAverage = value => value === null || value === undefined ? "—" : Number(value).toFixed(2);
     const formatMeal = (count, average) => `${Number(count || 0)} reviews · ${formatAverage(average)} / 5`;
     const houseOrder = ["H1", "H2", "H3", "H4", "H5", "H6", "ALL"];
     const body = houseOrder.filter(code => byHouse[code]).map(code => {
-      const row = byHouse[code];
-      const label = code === "ALL" ? "All houses — overall" : (houseNames[code] || code);
-      return `<tr>
-        <td><strong>${escapeHtml(label)}</strong></td>
-        <td>${Number(row.total_reviews || 0)}</td>
-        <td><span class="tag">${formatAverage(row.average_rating)} / 5</span></td>
-        <td>${formatMeal(row.breakfast_count, row.breakfast_average)}</td>
-        <td>${formatMeal(row.lunch_count, row.lunch_average)}</td>
-        <td>${formatMeal(row.dinner_count, row.dinner_average)}</td>
-      </tr>`;
+      const row = byHouse[code], label = code === "ALL" ? "All houses — overall" : (houseNames[code] || code);
+      return `<tr><td><strong>${escapeHtml(label)}</strong></td><td>${Number(row.total_reviews || 0)}</td><td><span class="tag">${formatAverage(row.average_rating)} / 5</span></td><td>${formatMeal(row.breakfast_count, row.breakfast_average)}</td><td>${formatMeal(row.lunch_count, row.lunch_average)}</td><td>${formatMeal(row.dinner_count, row.dinner_average)}</td></tr>`;
     }).join("");
-
     const overall = byHouse.ALL;
     const managerSummary = overall?.manager_summary || rows.find(row => row.manager_summary)?.manager_summary;
-    $("monthlySummary").innerHTML = `<table>
-      <thead><tr><th>House</th><th>Total reviews</th><th>Average rating</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead>
-      <tbody>${body}</tbody>
-    </table>${managerSummary ? `<div style="padding:14px 15px;border-top:1px solid var(--line)"><strong>Management summary</strong><p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(managerSummary)}</p></div>` : ""}`;
-
+    $("monthlySummary").innerHTML = `<table><thead><tr><th>House</th><th>Total reviews</th><th>Average rating</th><th>Breakfast</th><th>Lunch</th><th>Dinner</th></tr></thead><tbody>${body}</tbody></table>${managerSummary ? `<div style="padding:14px 15px;border-top:1px solid var(--line)"><strong>Management summary</strong><p style="margin:6px 0 0;white-space:pre-wrap">${escapeHtml(managerSummary)}</p></div>` : ""}`;
     const total = overall ? Number(overall.total_reviews || 0) : rows.reduce((sum, row) => sum + Number(row.total_reviews || 0), 0);
     const average = overall ? formatAverage(overall.average_rating) : "—";
     $("summaryMessage").textContent = `${month}: ${total} total reviews · Overall average ${average} / 5 · ${rows.length} saved summary row(s).`;
   }
 
   let exportedReviewMonth = null;
-
   async function fetchAllReviewsForMonth(month) {
     if (!/^\d{4}-\d{2}$/.test(month)) throw new Error("Please select a valid month.");
-    const start = `${month}-01`;
-    const [year, monthNumber] = month.split("-").map(Number);
-    const endDate = new Date(year, monthNumber, 0).getDate();
-    const end = `${month}-${String(endDate).padStart(2,"0")}`;
-    const all = [];
-    const pageSize = 1000;
+    const start = `${month}-01`, [year, monthNumber] = month.split("-").map(Number);
+    const end = `${month}-${String(new Date(year, monthNumber, 0).getDate()).padStart(2,"0")}`;
+    const all = [], pageSize = 1000;
     for (let from = 0; ; from += pageSize) {
       const to = from + pageSize - 1;
-      const {data,error} = await sb.from("daily_reviews")
-        .select("id,house_code,meal_date,meal_type,rating,feedback,is_reopened,created_at")
-        .gte("meal_date",start).lte("meal_date",end)
-        .order("meal_date",{ascending:true}).order("id",{ascending:true})
-        .range(from,to);
+      const {data,error} = await sb.from("daily_reviews").select("id,house_code,meal_date,meal_type,rating,feedback,is_reopened,created_at")
+        .gte("meal_date",start).lte("meal_date",end).order("meal_date",{ascending:true}).order("id",{ascending:true}).range(from,to);
       if(error) throw error;
-      const batch=data||[];
-      all.push(...batch);
-      if(batch.length < pageSize) break;
+      const batch=data||[]; all.push(...batch); if(batch.length < pageSize) break;
     }
     return all;
   }
 
   function downloadReviewsCsv(rows,filename) {
     const columns=["id","house_code","meal_date","meal_type","rating","feedback","is_reopened","created_at"];
-    const csvCell=value=>{
-      let text=String(value ?? "");
-      if(/^[\s]*[=+\-@]/.test(text)) text="'"+text;
-      return `"${text.replace(/"/g,'""')}"`;
-    };
+    const csvCell=value=>{let text=String(value ?? "");if(/^[\s]*[=+\-@]/.test(text))text="'"+text;return `"${text.replace(/"/g,'""')}"`;};
     const csv=[columns.join(","),...rows.map(row=>columns.map(col=>csvCell(row[col])).join(","))].join("\r\n");
     const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8;"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");a.href=url;a.download=filename;
+    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=filename;
     document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
   }
 
   $("deleteReviewMonth").value = localDate.slice(0,7);
   $("exportMonthReviews").addEventListener("click",async()=>{
-    if(!["super_admin","mess_manager"].includes(profile?.role))return;
+    if(!hasPermission("delete_daily"))return;
     const month=$("deleteReviewMonth").value,btn=$("exportMonthReviews");
-    btn.disabled=true;btn.textContent="Preparing CSV…";
-    $("deleteMonthReviews").disabled=true;
+    btn.disabled=true;btn.textContent="Preparing CSV…";$("deleteMonthReviews").disabled=true;
     $("deleteMonthMessage").textContent="Fetching all reviews for the selected month…";
     try{
-      const rows=await fetchAllReviewsForMonth(month);
-      downloadReviewsCsv(rows,`MessTrack-daily-reviews-${month}.csv`);
-      exportedReviewMonth=month;
-      $("deleteMonthReviews").disabled=false;
+      const rows=await fetchAllReviewsForMonth(month);downloadReviewsCsv(rows,`MessTrack-daily-reviews-${month}.csv`);
+      exportedReviewMonth=month;$("deleteMonthReviews").disabled=false;
       $("deleteMonthMessage").textContent=`Downloaded ${rows.length} review(s) for ${month}. You can now permanently delete this month's daily reviews.`;
-    }catch(err){
-      exportedReviewMonth=null;
-      $("deleteMonthMessage").textContent=`Export failed: ${err.message}. Deletion remains disabled.`;
-    }finally{btn.disabled=false;btn.textContent="Download monthly CSV";}
+    }catch(err){exportedReviewMonth=null;$("deleteMonthMessage").textContent=`Export failed: ${err.message}. Deletion remains disabled.`;}
+    finally{btn.disabled=false;btn.textContent="Download monthly CSV";}
   });
 
   $("deleteMonthReviews").addEventListener("click",async()=>{
-    if(!["super_admin","mess_manager"].includes(profile?.role))return;
+    if(!hasPermission("delete_daily"))return;
     const month=$("deleteReviewMonth").value;
-    if(!month || exportedReviewMonth!==month){
-      $("deleteMonthMessage").textContent="Download the CSV for this exact month before deleting.";
-      $("deleteMonthReviews").disabled=true;return;
-    }
+    if(!month || exportedReviewMonth!==month){$("deleteMonthMessage").textContent="Download the CSV for this exact month before deleting.";$("deleteMonthReviews").disabled=true;return;}
     if(!confirm(`PERMANENT DELETION: Delete every daily review dated in ${month} across all six houses? The downloaded CSV is your backup. Monthly summaries will be kept. This cannot be undone.`))return;
     const btn=$("deleteMonthReviews");btn.disabled=true;btn.textContent="Deleting…";
     try{
-      const start=`${month}-01`;
-      const [year,monthNumber]=month.split("-").map(Number);
+      const start=`${month}-01`,[year,monthNumber]=month.split("-").map(Number);
       const end=`${month}-${String(new Date(year,monthNumber,0).getDate()).padStart(2,"0")}`;
-      const {data,error}=await sb.from("daily_reviews").delete()
-        .gte("meal_date",start).lte("meal_date",end).select("id");
+      const {data,error}=await sb.from("daily_reviews").delete().gte("meal_date",start).lte("meal_date",end).select("id");
       if(error)throw error;
-      exportedReviewMonth=null;
-      $("deleteMonthMessage").textContent=`Deleted ${data?.length ?? 0} daily review(s) for ${month}. Monthly summaries were preserved.`;
-      await loadManagementReviews();
-      await loadMonthlySummary();
-    }catch(err){
-      $("deleteMonthMessage").textContent=`Deletion failed: ${err.message}`;
-    }finally{btn.disabled=true;btn.textContent="Delete all daily reviews for this month";}
+      exportedReviewMonth=null;$("deleteMonthMessage").textContent=`Deleted ${data?.length ?? 0} daily review(s) for ${month}. Monthly summaries were preserved.`;
+      await loadManagementReviews();await loadMonthlySummary();
+    }catch(err){$("deleteMonthMessage").textContent=`Deletion failed: ${err.message}`;}
+    finally{btn.disabled=true;btn.textContent="Delete all daily reviews for this month";}
   });
   $("deleteReviewMonth").addEventListener("change",()=>{
-    exportedReviewMonth=null;
-    $("deleteMonthReviews").disabled=true;
+    exportedReviewMonth=null;$("deleteMonthReviews").disabled=true;
     $("deleteMonthMessage").textContent="Download the CSV for the newly selected month before deleting.";
   });
+
+  // Public homepage navigation and controls
+  $("publicMenuButton").addEventListener("click",()=>{
+    const menu=$("publicMenu"),opening=menu.classList.contains("hidden");
+    menu.classList.toggle("hidden",!opening);
+    $("publicMenuButton").setAttribute("aria-expanded",String(opening));
+  });
+  document.addEventListener("click",e=>{
+    if(!$("publicMenu").contains(e.target)&&!$("publicMenuButton").contains(e.target)){
+      $("publicMenu").classList.add("hidden");
+      $("publicMenuButton").setAttribute("aria-expanded","false");
+    }
+  });
+  document.querySelectorAll("[data-public-scroll]").forEach(button=>button.addEventListener("click",()=>{
+    const section=$(button.dataset.publicScroll);
+    if(section)section.scrollIntoView({behavior:"smooth",block:"start"});
+    $("publicMenu").classList.add("hidden");$("publicMenuButton").setAttribute("aria-expanded","false");
+  }));
+  document.querySelectorAll("[data-open-mess-menu]").forEach(button=>button.addEventListener("click",()=>{
+    $("weeklyMessMenu").classList.remove("hidden");
+    $("publicMenu").classList.add("hidden");$("publicMenuButton").setAttribute("aria-expanded","false");
+    $("weeklyMessMenu").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+  $("hideWeeklyMessMenu").addEventListener("click",()=>$("weeklyMessMenu").classList.add("hidden"));
+  document.querySelectorAll("[data-open-login]").forEach(button=>button.addEventListener("click",openLogin));
+  $("backToHomepage").addEventListener("click",showLogin);
+  document.querySelectorAll("[data-hostel]").forEach(button=>button.addEventListener("click",()=>{
+    const hostel=button.dataset.hostel;
+    $("boysRoster").hidden=hostel!=="boys";
+    $("girlsRoster").hidden=hostel!=="girls";
+    $("publicMenu").classList.add("hidden");$("publicMenuButton").setAttribute("aria-expanded","false");
+    $("committeeRoster").scrollIntoView({behavior:"smooth",block:"start"});
+  }));
+
+  buildWeeklyRatingRows();
+  $("weeklyStart").addEventListener("change",()=>{
+    const value=$("weeklyStart").value;if(value&&new Date(`${value}T12:00:00`).getDay()!==1){showMessage("weeklyCaptainMessage","Please choose a Monday as the week starting date.");$("weeklyStart").value=mondayOf(value);}else clearMessage("weeklyCaptainMessage");updateWeeklyEnd();
+  });
+  $("weeklyFeedbackForm").addEventListener("submit",async e=>{
+    e.preventDefault();clearMessage("weeklyCaptainMessage");
+    if(profile?.role!=="house_captain"){showMessage("weeklyCaptainMessage","Only a House Captain can submit a weekly report.");return;}
+    const start=$("weeklyStart").value;
+    if(!start||new Date(`${start}T12:00:00`).getDay()!==1){showMessage("weeklyCaptainMessage","The week must start on a Monday.");return;}
+    const daily_ratings={};
+    for(let i=0;i<7;i++){daily_ratings[weekDays[i]]={};for(const meal of ["breakfast","lunch","dinner"]){const value=$("weekly-"+meal+"-"+i).value;if(!value){showMessage("weeklyCaptainMessage",`Please rate ${meal} for ${weekDays[i]}.`);return;}daily_ratings[weekDays[i]][meal]=Number(value);}}
+    const btn=$("submitWeeklyFeedback");btn.disabled=true;btn.textContent="Submitting weekly report…";
+    try{
+      const {data:authData,error:authError}=await sb.auth.getUser();if(authError||!authData.user)throw new Error("Your session has expired. Please sign in again.");
+      const payload={house_code:profile.house_code,week_start:start,week_end:datePlusDays(start,6),room_student_name:$("weeklyRoomStudent").value.trim()||null,daily_ratings,taste:$("weeklyTaste").value,quantity:$("weeklyQuantity").value,freshness:$("weeklyFreshness").value,menu_variety:$("weeklyVariety").value,variety_suggestions:$("weeklyVarietySuggestions").value.trim()||null,most_liked_meal:$("weeklyMostLiked").value.trim()||null,least_liked_meal:$("weeklyLeastLiked").value.trim()||null,next_week_suggestions:$("weeklyNextSuggestions").value.trim()||null,additional_comments:$("weeklyComments").value.trim()||null,overall_rating:Number($("weeklyOverall").value),committee_member_name:$("weeklyCommitteeName").value.trim(),house_master_name:$("weeklyHouseMasterName").value.trim()||null,submitted_by:authData.user.id};
+      const {error}=await sb.from("weekly_feedback").insert(payload);if(error)throw error;
+      showMessage("weeklyCaptainMessage","Weekly feedback submitted successfully.","success");
+      $("weeklyFeedbackForm").reset();$("weeklyStart").value=mondayOf(localDate);$("weeklyHouseName").value=houseNames[profile.house_code]||profile.house_code;updateWeeklyEnd();await loadCaptainWeeklyReports();
+    }catch(err){const duplicate=String(err.message||"").toLowerCase().includes("duplicate")||err.code==="23505";showMessage("weeklyCaptainMessage",duplicate?"A weekly report has already been submitted for this house and week.":`Weekly report not submitted: ${err.message||err}`);}
+    finally{btn.disabled=false;btn.textContent="Submit weekly report";}
+  });
+  $("refreshCaptainWeekly").addEventListener("click",loadCaptainWeeklyReports);
+  $("refreshManagementWeekly").addEventListener("click",loadManagementWeeklyReports);
 
   $("loginForm").addEventListener("submit",async e=>{
     e.preventDefault();clearMessage("loginMessage");
@@ -475,29 +842,29 @@
 
   $("adminMenuButton").addEventListener("click",()=>{
     if(profile?.role!=="super_admin")return;
-    const menu=$("adminMenu"), opening=menu.classList.contains("hidden");
-    menu.classList.toggle("hidden",!opening);
-    $("adminMenuButton").setAttribute("aria-expanded",String(opening));
+    const menu=$("adminMenu"),opening=menu.classList.contains("hidden");
+    menu.classList.toggle("hidden",!opening);$("adminMenuButton").setAttribute("aria-expanded",String(opening));
   });
   $("adminMenu").querySelectorAll("[data-admin-view]").forEach(item=>item.addEventListener("click",()=>{
     if(profile?.role!=="super_admin")return;
     const view=item.dataset.adminView;
-    $("adminMenu").classList.add("hidden");
-    $("adminMenuButton").setAttribute("aria-expanded","false");
-    $("captainAdminSection").classList.toggle("hidden",view!=="captains");
-    $("managerAdminSection").classList.toggle("hidden",view!=="manager");
-    if(view==="captains")loadHouseCaptains();
-    if(view==="manager")loadMessManager();
-    (view==="captains"?$("captainAdminSection"):$("managerAdminSection")).scrollIntoView({behavior:"smooth",block:"start"});
+    $("adminMenu").classList.add("hidden");$("adminMenuButton").setAttribute("aria-expanded","false");
+    const sectionMap={captains:"captainAdminSection",manager:"managerAdminSection",principal:"principalAdminSection",halladmin:"hallAdminAdminSection"};
+    Object.entries(sectionMap).forEach(([key,id])=>$(id).classList.toggle("hidden",view!==key));
+    if(view==="captains")loadHouseCaptains();if(view==="manager")loadMessManager();if(view==="principal")loadPrincipal();if(view==="halladmin")loadHallAdmin();
+    $(sectionMap[view]).scrollIntoView({behavior:"smooth",block:"start"});
   }));
   document.addEventListener("click",e=>{
     if(!$("adminMenuWrap").contains(e.target)){
-      $("adminMenu").classList.add("hidden");
-      $("adminMenuButton").setAttribute("aria-expanded","false");
+      $("adminMenu").classList.add("hidden");$("adminMenuButton").setAttribute("aria-expanded","false");
     }
   });
   $("refreshCaptains").addEventListener("click",loadHouseCaptains);
   $("refreshManager").addEventListener("click",loadMessManager);
+  $("refreshPrincipal").addEventListener("click",loadPrincipal);
+  $("refreshHallAdmin").addEventListener("click",loadHallAdmin);
+  $("replacePrincipalForm").addEventListener("submit",e=>{e.preventDefault();replaceOfficeAccount("principal","replacePrincipalForm",{name:"newPrincipalName",code:"newPrincipalCode",email:"newPrincipalEmail",password:"newPrincipalPassword"},"replacePrincipalButton","principalAdminMessage",loadPrincipal);});
+  $("replaceHallAdminForm").addEventListener("submit",e=>{e.preventDefault();replaceOfficeAccount("admin_hall","replaceHallAdminForm",{name:"newHallAdminName",code:"newHallAdminCode",email:"newHallAdminEmail",password:"newHallAdminPassword"},"replaceHallAdminButton","hallAdminAdminMessage",loadHallAdmin);});
   $("refreshCaptain").addEventListener("click",loadCaptainReviews);
   $("refreshManagement").addEventListener("click",loadManagementReviews);
   $("loadSummary").addEventListener("click",loadMonthlySummary);
@@ -506,7 +873,7 @@
   // Restore a valid existing Supabase session after a page refresh.
   sb.auth.getSession().then(({data,error})=>{
     if(error||!data.session)return;
-    sb.from("profiles").select("id,user_code,display_name,role,house_code").eq("id",data.session.user.id).maybeSingle()
+    sb.from("profiles").select("id,user_code,display_name,role,house_code,permissions").eq("id",data.session.user.id).maybeSingle()
       .then(({data:p,error:profileError})=>{if(!profileError&&p)showApp(p);});
   });
 })();
